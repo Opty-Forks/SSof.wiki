@@ -1,1 +1,29 @@
-Welcome to the SSof wiki!
+Welcome to the Software Security Course@IST Learning wiki!
+
+This wiki is permanently under construction and the goal is to provide you with tips for solving the challenges as well as with pointers for studying more. If you find something wrong, some topic that needs to be updated/added, please create an issue on that topic.
+
+Follow the links on the right devoted to each topic.
+
+The goal for these labs of Software Security is that you learn by doing, and for that you should try hard. In each lab you'll be challenged with 3 to 4 different vulnerable challenges associated with a given topic. In some cases, these challenges will then be patched and a more powerfull technique will have to be applied in order to solve the updated version of the challenge.
+
+And there will be a competition during the whole semester!
+
+But first things first
+
+# 1. Install Tecnico VPN
+
+In order to play these challenges and access the scoreboard you have to be connected to the IST VPN. __It is not enough to be on campus.__ You can find the instructions on how to connect to the VPN [here](https://si.tecnico.ulisboa.pt/servicos/redes-e-conetividade/vpn/).
+
+# 2. Virtual Machines
+
+You should install a VM with the appropriate tools installed. You can use your own, or use the one we provide you [here](https://storage.ssof.rnl.tecnico.ulisboa.pt/). You have everything you need in there. (we hope...)
+
+Details for login in the VM.  __Do not forget to change the passwd!__
+
+	user: Ssof
+	passwd: ssof
+
+
+# 3. Scoreboard
+
+This year's labs we will have a [scoreboard]((https://scoreboard.ssof.rnl.tecnico.ulisboa.pt/)) where you should submit the solutions for your challenges. The competition will last the whole semester and there might be prizes for top-3 performers.
