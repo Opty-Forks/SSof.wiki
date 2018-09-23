@@ -4,5 +4,3 @@
 	* Cross Site Scripting (XSS)
 	* Cross Site Request Forgery (CSRF)
 	* SQL Injection
-	* Server Side Template Injection (SSTI)
-	* Local File Inclusion (LFI)

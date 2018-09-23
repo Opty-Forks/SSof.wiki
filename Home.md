@@ -16,14 +16,18 @@ In order to play these challenges and access the scoreboard you have to be conne
 
 # 2. Virtual Machines
 
-You should install a VM with the appropriate tools installed. You can use your own, or use the one we provide you [here](https://storage.ssof.rnl.tecnico.ulisboa.pt/). You have everything you need in there. (we hope...)
+You should have a VM with the appropriate tools installed. You can use your own, or use the one we provide you [here (4GB)](https://storage.ssof.rnl.tecnico.ulisboa.pt/ubuntu_ssof.ova). It is a ubuntu VM and we hope you have everything you need in there.
 
+	SHA1SUM: 391a9de81f4c8a4f729a8380a9edddc340b8a8eb
+	
 Details for login in the VM.  __Do not forget to change the passwd!__
 
 	user: Ssof
 	passwd: ssof
-
+	
 
 # 3. Scoreboard
 
-This year's labs we will have a [scoreboard]((https://scoreboard.ssof.rnl.tecnico.ulisboa.pt/)) where you should submit the solutions for your challenges. The competition will last the whole semester and there might be prizes for top-3 performers.
+This year's labs we will have a [scoreboard](https://scoreboard.ssof.rnl.tecnico.ulisboa.pt/) where you should submit the solutions for your challenges. You need a `@tecnico.ulisboa.pt` or `@ist.utl.pt` e-mail in order to register. If you do not have one, please [contact us](mailto:pedro.adao@tecnico.ulisboa.pt).
+
+The competition will last the whole semester and there might be prizes for top-3 performers.
