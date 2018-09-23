@@ -16,15 +16,11 @@ In order to play these challenges and access the scoreboard you have to be conne
 
 # 2. Virtual Machines
 
-You should have a VM with the appropriate tools installed. You can use your own, or use the one we provide you [here (4GB)](https://storage.ssof.rnl.tecnico.ulisboa.pt/ubuntu_ssof.ova). It is a ubuntu VM and we hope you have everything you need in there.
+You should have a VM with the appropriate tools installed. You can use your own, or use the one we provide you [here (4GB)](https://storage.ssof.rnl.tecnico.ulisboa.pt/ubuntu_ssof.ova). 
 
 	SHA1SUM: 391a9de81f4c8a4f729a8380a9edddc340b8a8eb
 	
-Details for login in the VM.  __Do not forget to change the passwd!__
-
-	user: Ssof
-	passwd: ssof
-	
+It is a Ubuntu 18.04.1 VM and we hope you have everything you need for this course in there. More details about installing instructions, login details, and list of installed software can be found [here](VM.md),
 
 # 3. Scoreboard
 
