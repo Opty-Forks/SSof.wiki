@@ -20,10 +20,12 @@ You should have a VM with the appropriate tools installed. You can use your own,
 
 	SHA1SUM: 391a9de81f4c8a4f729a8380a9edddc340b8a8eb
 	
-It is a Ubuntu 18.04.1 VM and we hope you have everything you need for this course in there. More details about installing instructions, login details, and list of installed software can be found [here](VM.md),
+It is a Ubuntu 18.04.1 VM and we hope you have everything you need for this course in there. More details about installing instructions, login details, and list of installed software can be found [here](VM.md).
 
 # 3. Scoreboard
 
 This year's labs we will have a [scoreboard](https://scoreboard.ssof.rnl.tecnico.ulisboa.pt/) where you should submit the solutions for your challenges. You need a `@tecnico.ulisboa.pt` or `@ist.utl.pt` e-mail in order to register. If you do not have one, please [contact us](mailto:pedro.adao@tecnico.ulisboa.pt).
 
-The competition will last the whole semester and there might be prizes for top-3 performers.
+All challenges will run on machine `mustard.stt.rnl.tecnico.ulisboa.pt`. Each challenge will run on a specific port that will be given to you as part of the challenge.
+
+Although there is no evaluation for these labs, this competition will last the whole semester and there could be prizes for top-3 performers.
