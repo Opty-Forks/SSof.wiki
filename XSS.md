@@ -44,7 +44,7 @@ At this point you know how to display your own cookies in your screen but can yo
 
 * You can then test if it is indeed listening by going to the browser and running `http://IP:PORT` and see if you get anything in `sigma`.
 
-* Did you get your cookies in `sigma`?
+* Did you get your cookies in `sigma`? _You might need to encode `+` as `%2B`.
 
 
 ### Task 4. Steal admin's cookies
