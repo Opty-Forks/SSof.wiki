@@ -8,7 +8,9 @@ The goal for these labs of Software Security is that you learn by doing, and for
 
 And there will be a competition during the whole semester!
 
-But first things first
+But first things first.
+
+__Never run potential malicious content in your machine. You must install a VM as a basic form of sandboxing.__
 
 # 1. Install Tecnico VPN
 
@@ -16,7 +18,10 @@ In order to play these challenges and access the scoreboard you have to be conne
 
 # 2. Virtual Machines
 
-You should have a VM with the appropriate tools installed. You can use your own, or use the one we provide you [here (4GB)](https://storage.ssof.rnl.tecnico.ulisboa.pt/ubuntu_ssof.ova). 
+__Never run potential malicious content in your machine. You must install a VM as a basic form of sandboxing.__
+
+You must have a VM with the appropriate tools installed. 
+You can use your own VM, or use the one we provide you [here (4GB)](https://storage.ssof.rnl.tecnico.ulisboa.pt/ubuntu_ssof.ova). 
 
 	SHA1SUM: 391a9de81f4c8a4f729a8380a9edddc340b8a8eb
 	

@@ -1,4 +1,6 @@
-In order to do the challenges for this course you should have a Virtual Machine with the appropriate tools installed. You can use your own, or use the one we provide you [here (4GB)](https://storage.ssof.rnl.tecnico.ulisboa.pt/ubuntu_ssof.ova). 
+__Never run potential malicious content in your machine. You must install a VM as a basic form of sandboxing.__
+
+In order to do the challenges for this course you must have a Virtual Machine with the appropriate tools installed. You can use your own VM, or use the one we provide you [here (4GB)](https://storage.ssof.rnl.tecnico.ulisboa.pt/ubuntu_ssof.ova). 
 
 	SHA1SUM: 391a9de81f4c8a4f729a8380a9edddc340b8a8eb
 	
