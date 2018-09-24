@@ -33,6 +33,8 @@ Try to inject that code and see what happens.
 
 Ok, we could find a place where we can inject code but can we make it more interesting? Can you make it steal your own cookies and display them on the screen?
 
+* Get your first flag and submit it in our [scoreboard](https://scoreboard.ssof.rnl.tecnico.ulisboa.pt/). Flag is not of the form `SSof{....}`. It is capital letters and underscores.
+
 
 ### Task 3. Send your cookies to a website you control
 
@@ -55,7 +57,7 @@ Now find a way to steal the admin's cookie. As you have seen, there is a field `
 
 * Now, how can you _lure_ the admin to click the link with the vulnerability you found?
 
-* Get your first flag and submit it in our [scoreboard](https://scoreboard.ssof.rnl.tecnico.ulisboa.pt/). Flag is of the form `SSof{....}`.
+* Get another flag and submit it in our [scoreboard](https://scoreboard.ssof.rnl.tecnico.ulisboa.pt/). Flag is of the form `SSof{....}`.
 
 
 ### Lessons Learned
@@ -76,6 +78,8 @@ Now there seems like the developers created a very simple WAF that is blocking s
 - What happens when you try your old scripts?
 
 - Find another way to get the admins cookie.
+
+- Get another flag and submit it in our [scoreboard](https://scoreboard.ssof.rnl.tecnico.ulisboa.pt/). Flag is of the form `SSof{....}`.
 
 
 ### Lessons Learned
@@ -109,6 +113,8 @@ Now our application allows you to submit new blogposts but, in order to perform 
 * Bear in mind that the admin will read your post once you submit it for review.
 
 * Do you know what the `XMLHttpRequest` JavaScript object does?
+
+* Get another flag and submit it in our [scoreboard](https://scoreboard.ssof.rnl.tecnico.ulisboa.pt/). Flag is of the form `SSof{....}`.
 
 
 ### Lessons Learned
