@@ -26,7 +26,7 @@ Remember, __you must be in the IST VPN__ in order to be able to play these chall
 This problem is running at http://mustard.stt.rnl.tecnico.ulisboa.pt:12006
 
 
-### Task 1. Understand CSRF and perform a simple Proof of Concept (POC)
+### Task 1.1. Understand CSRF and perform a simple Proof of Concept (POC)
 
 Start by teaming up in groups of two for this task (one will play the `victim (V)` and the other will play the `attacker (A)`) and understand the concepts behind Cross Site Request Forgery (CSRF).
 
@@ -37,17 +37,18 @@ Start by teaming up in groups of two for this task (one will play the `victim (V
     1. `V` logs into our trusted (but insecure) blog website.
     2. `A` creates a malicious website `M` that will exploit this vulnerability.
     3. `A` should now _lure_ `V` into `M`.
+    4. There is no flag for this task.
 
-    * `A`: You may want to use Burp Suite or OWASP ZAP to look at how the authenticated requests are being made.
-    * `A`: You may use your `sigma` account for this. Create a folder `ssof` under the folder `web` and create there your malicious site.
+* Tips:
+    * for `A`: You may want to use Burp Suite or OWASP ZAP to look at how the authenticated requests are being made. In particular, look at the `update_profile` operation.
+    * for `A`: You may use your `sigma` account for this. Create a folder `ssof` under the folder `web` and create there your malicious site.
 
 
-### Task 2. Identify possible counter-measures
+### Task 1.2. Identify possible counter-measures
 
 * Why are CSRF attacks possible?
 
 * What counter measures could be put in place to protect `T` from CSRF attacks? 
-
 * What is a CSRF token? 
 
 
