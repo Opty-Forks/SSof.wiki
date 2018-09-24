@@ -17,10 +17,10 @@ Remember, __you must be in the IST VPN__ in order to be able to play these chall
 
 This problem is running at http://mustard.stt.rnl.tecnico.ulisboa.pt:12003
 
-We will start with a simple problem of using malicious code against ourselves and will then evolve to a scenario where we will use malicious code against the admin of our platform.
+We will start with a simple problem of using malicious code against ourselves and will then evolve to a scenario where we will use malicious code against the `admin` of our platform.
 
 
-### Task 1. Look at the website's functionality. Can you find a XSS vulnerability?
+### Task 1.1. Look at the website's functionality. Can you find a XSS vulnerability?
 
 The first task whenever you are looking for a XSS vulnerability is to do some recon of the system searching for the presence of the vulnerability. Can you find one? Can you find a place where you can inject code that will be _reflected_, i.e., executed in your own browser?
 
@@ -29,27 +29,31 @@ Try to inject that code and see what happens.
 - Does it affect just yourself? Or everyone else?
 
 
-### Task 2. Find a way to display your own cookies on the screen
+### Task 1.2. Find a way to display your own cookies on the screen
 
-Ok, we could find a place where we can inject code but can we make it more interesting? Can you make it steal your own cookies and display them on the screen?
+Ok, you were able to find a place where you can inject code but can you make it more interesting? Can you use it to steal your own cookies and display them on the screen?
 
-* Get your first flag and submit it in our [scoreboard](https://scoreboard.ssof.rnl.tecnico.ulisboa.pt/). Flag is not of the form `SSof{....}`. It is capital letters and underscores.
-
-
-### Task 3. Send your cookies to a website you control
-
-At this point you know how to display your own cookies in your screen but can you send it to a website you control?
-
-* You may use your `sigma` account and run `nc -vv -l -p PORT` to listen for a request on `PORT` and use `ip a` to get the ip address of the machine.
-
-* You can then test if it is indeed listening by going to the browser and running `http://IP:PORT` and see if you get anything in `sigma`.
-
-* Did you get your cookies in `sigma`? _You might need to encode `+` as `%2B`.
+* Get your first flag (XSS0) and submit it in our [scoreboard](https://scoreboard.ssof.rnl.tecnico.ulisboa.pt/). Flag is of the form `SSof{....}`.
 
 
-### Task 4. Steal admin's cookies
+### Task 1.3. Send your cookies to a website you control
 
-Now find a way to steal the admin's cookie. As you have seen, there is a field `SECRET` in every cookie in our application. The goal here is to _lure_ the admin to perform a request to your website as before. If he does that, then his request will have the admin's cookie and consequently you will learn his `SECRET`.
+At this point you know how to display your own cookies in your screen but can you send it to a website that you control?
+
+* You may use your Técnico credentials to SSH to `nexus.rnl.tecnico.ulisboa.pt` and run `nc -vv -l -p PORT` to listen for a request on `PORT` and use `ip a` to get the `IP` address of the machine. `IP` should in principle be `193.136.128.109`.
+
+    - You may also use `sigma.tecnico.ulisboa.pt` however in this case there is some load balancing involved and your `ip` address will possibly be different every time you login.
+
+* You can then test if it is indeed listening by going to the browser and running `http://IP:PORT` and see if you get anything in `nexus`.
+
+* Setting this up, were wou able to get your cookies in `nexus`? _In some cases you might need to encode `+` as `%2B`_.
+
+    - Have a look at `window.location`. It might be useful.
+
+
+### Task 1.4. Steal admin's cookies
+
+Now find a way to steal the `admin`'s cookie. As you have seen, there is a field `SECRET` in every cookie in our application. The goal here is as before to _lure_ the admin to perform a request to your website that is collecting the cookies. If he does that, then his request will have the admin's cookie and consequently you will learn his `SECRET`.
 
 * You should use the previously developed XSS.
 
@@ -57,7 +61,7 @@ Now find a way to steal the admin's cookie. As you have seen, there is a field `
 
 * Now, how can you _lure_ the admin to click the link with the vulnerability you found?
 
-* Get another flag and submit it in our [scoreboard](https://scoreboard.ssof.rnl.tecnico.ulisboa.pt/). Flag is of the form `SSof{....}`.
+* Get another flag (XSS1) and submit it in our [scoreboard](https://scoreboard.ssof.rnl.tecnico.ulisboa.pt/). Flag is of the form `SSof{....}`.
 
 
 ### Lessons Learned
@@ -71,15 +75,15 @@ Although we have used this technique against ourselves, you can easily see that 
 
 This problem is running at http://mustard.stt.rnl.tecnico.ulisboa.pt:12004
 
-### Task5. Bypassing simple WAF
+### Task 2.1. Bypassing simple WAF
 
 Now there seems like the developers created a very simple WAF that is blocking some words like `script`.
 
 - What happens when you try your old scripts?
 
-- Find another way to get the admins cookie.
+- Find another way to get the `admin`'s cookie.
 
-- Get another flag and submit it in our [scoreboard](https://scoreboard.ssof.rnl.tecnico.ulisboa.pt/). Flag is of the form `SSof{....}`.
+- Get another flag (XSS2) and submit it in our [scoreboard](https://scoreboard.ssof.rnl.tecnico.ulisboa.pt/). Flag is of the form `SSof{....}`.
 
 
 ### Lessons Learned
@@ -96,12 +100,12 @@ This problem is running at http://mustard.stt.rnl.tecnico.ulisboa.pt:12005
 It seems that this feedback form is giving us enough problems so we decided to disable it.
 Also, we figured out that we would need more than a clumsy WAF and this time we asked our developers to properly protect ourselves from XSS attacks by properly escaping the necessary characters.
 
-### Task 6. Analyse escaped solution
+### Task 3.1. Analyse escaped solution
 
 Try your old attacks in this new version. View the source code and check the differences (against Problem 1). Check also the different answers.
 
 
-### Task 7. Explore the new feature. Review blogposts.
+### Task 3.2. Explore the new feature. Review blogposts.
 
 Now our application allows you to submit new blogposts but, in order to perform a triage of malicious content, we have to review it first before putting it online. But no worries, we do it really fast. Five seconds max!
 
@@ -110,11 +114,11 @@ Now our application allows you to submit new blogposts but, in order to perform 
 
 * Don't just try a default payload. `view-source` to see what is actually happening in the html.
 
-* Bear in mind that the admin will read your post once you submit it for review.
+* Bear in mind that the `admin` will read your post once you submit it for review.
 
 * Do you know what the `XMLHttpRequest` JavaScript object does?
 
-* Get another flag and submit it in our [scoreboard](https://scoreboard.ssof.rnl.tecnico.ulisboa.pt/). Flag is of the form `SSof{....}`.
+* Get another flag (XSS3) and submit it in our [scoreboard](https://scoreboard.ssof.rnl.tecnico.ulisboa.pt/). Flag is of the form `SSof{....}`.
 
 
 ### Lessons Learned
