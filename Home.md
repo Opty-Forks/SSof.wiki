@@ -28,4 +28,6 @@ This year's labs we will have a [scoreboard](https://scoreboard.ssof.rnl.tecnico
 
 All challenges will run on machine `mustard.stt.rnl.tecnico.ulisboa.pt`. Each challenge will run on a specific port that will be given to you as part of the challenge.
 
+Flags will be of the form `SSof{....}`
+
 Although there is no evaluation for these labs, this competition will last the whole semester and there could be prizes for top-3 performers.

@@ -3,6 +3,6 @@
 - [Virtual Machine Details](VM)
 	* [Using Burp Suite as a Web Proxy](Burp)
 - Web
-	* Cross Site Scripting (XSS)
-	* Cross Site Request Forgery (CSRF)
+	* [Cross Site Scripting (XSS)](XSS)
+	* [Cross Site Request Forgery (CSRF)](CSRF)
 	* SQL Injection
