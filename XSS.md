@@ -77,7 +77,7 @@ This problem is running at http://mustard.stt.rnl.tecnico.ulisboa.pt:12004
 
 ### Task 2.1. Bypassing simple WAF
 
-Now there seems like the developers created a very simple WAF that is blocking some words like `script`.
+Now there seems like the developers created a very simple WAF that is blocking some words like `script` and `img`, and the traditional bypasses `sCript`, `SCriPT`, etc.
 
 - What happens when you try your old scripts?
 
