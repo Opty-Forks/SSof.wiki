@@ -118,6 +118,8 @@ Now our application allows you to submit new blogposts but, in order to perform 
 
 * Do you know what the `XMLHttpRequest` JavaScript object does?
 
+* `nc` can only handle a connection at a time. Have you ever heard of a tool like [requestbin](https://requestbin.fullcontact.com) or [postbin](http://postb.in/)?
+
 * Get another flag (XSS3) and submit it in our [scoreboard](https://scoreboard.ssof.rnl.tecnico.ulisboa.pt/). Flag is of the form `SSof{....}`.
 
 
