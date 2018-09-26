@@ -40,9 +40,9 @@ Ok, you were able to find a place where you can inject code but can you make it 
 
 At this point you know how to display your own cookies in your screen but can you send it to a website that you control?
 
-* You may use your Técnico credentials to SSH to `nexus.rnl.tecnico.ulisboa.pt` and run `nc -vv -l -p PORT` to listen for a request on `PORT` and use `ip a` to get the `IP` address of the machine. `IP` should in principle be `193.136.128.109`.
+* You may use your Técnico credentials to SSH to `nexus.rnl.tecnico.ulisboa.pt` (e.g. `ssh ist1337@nexus.rnl.tecnico.ulisboa.pt`) and run `nc -vv -l -p PORT` to listen for a request on `PORT` (where PORT should be between 30000 and 40000) and use `ip a` to get the `IP` address of the machine. `IP` should in principle be `193.136.164.129`.
 
-    - You may also use `sigma.tecnico.ulisboa.pt` however in this case there is some load balancing involved and your `ip` address will possibly be different every time you login.
+    - You may also use `sigma.tecnico.ulisboa.pt` however in this case there is some load balancing involved and your `ip` address will possibly be different every time you login. Remember to check it with `ip a` after you login!
 
 * You can then test if it is indeed listening by going to the browser and running `http://IP:PORT` and see if you get anything in `nexus`.
 
