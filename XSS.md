@@ -46,7 +46,7 @@ At this point you know how to display your own cookies in your screen but can yo
 
 * You can then test if it is indeed listening by going to the browser and running `http://IP:PORT` and see if you get anything in `nexus`.
 
-* Setting this up, were wou able to get your cookies in `nexus`? _In some cases you might need to encode `+` as `%2B`_.
+* Setting this up, were wou able to get your cookies in `nexus`? It should be something of the form `SSof{....}`. _In some cases you might need to encode `+` as `%2B`_.
 
     - Have a look at `window.location`. It might be useful.
 
