@@ -4,11 +4,12 @@ The goal for this lab is to learn the basics of SQLi attacks.
 
 # What is SQLi
 
-SQL Injections (SQLi) is a vulnerability that may exist in applications that access databases.
+SQL Injection (SQLi) is a vulnerability that may exist in applications that access databases.
 This vulnerability is present whenever the input provided by an attacker in not verified.
-These may lead to situations where this input is added to query strings and consequently the attacker may perform queries in the database. This code is usually written in the form of small (partial) SQL sentences.
+These may lead to situations where the input is included in query strings and as a consequence the attacker may perform queries in the database. 
+This code is usually written in the form of small (partial) SQL sentences.
 
-Although simple, this vulnerability is very powerful as an attacker may steal all the information from a database.
+Although simple, this vulnerability is very powerful as an attacker may dump all the information in a database.
 
 To demonstrate these attacks we will use a purposely ill-developed blog application hosted in our website.
 
@@ -24,27 +25,29 @@ We will start with a simple problem of direct access to the database and will th
 
 ### Task 1.1. Look at the website's functionality. Can you find a SQLi vulnerability?
 
-Whenever looking for a SQLi we must find the fileds that are injectable.
+Whenever looking for a SQLi we should first find the fileds that are injectable.
 
 - Can you find them?
 
-- Can you login as the `admin` and read his profile?
+- Ok, can you now login as the `admin` and read his profile? Look for vulnerabilities in the login form.
 
 
-### Task 1.2. And why not become reach?
+### Task 1.2. And why not become rich?
 
-Create your own user. __DO NOT WASTE HERE A MEANINGFULL PASSWORD! THIS SITE IS COMPLETELY BROKEN!!!!__
+Create your own user. __DO NOT USE HERE A MEANINGFULL PASSWORD! THIS SITE IS COMPLETELY BROKEN!!!!__
 
-Do you want to be reach? Get the JACKPOT! But how come as your profile is _readonly_?
+I heard that there is a contest going on that might make you rich. Do you want to be rich? Get the JACKPOT! It is different one for every player.
+
+- But how come as your tokens are _readonly_?... It would be so much easier if we could just update _tokens_...
 
 
-### Task 1.3. And now for some really nice stuff.
+### Task 1.3. And now for some really cool stuff.
 
-- Is there any other interesting info in this website? I've heard that there is a juicy secret blogpost yet to be released. Can you find it?
+Are there any other interesting informations in this website? I have heard that there is a juicy secret blogpost yet to be released. Can you find it?
 
-- Are there other vulnerable input fiels? Look for a functionality you haven't tried to inject into yet.
+- Are there any other vulnerable input fields? Look for a place where you haven't tried to inject into yet.
 
-- oh, and it might be usefull to have a look at `sqlite_master`.
+- Oh, and it might be usefull to have a look at `sqlite_master`.
 
 
 
