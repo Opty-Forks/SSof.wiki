@@ -47,7 +47,7 @@ Are there any other interesting informations in this website? I have heard that 
 
 - Are there any other vulnerable input fields? Look for a place where you haven't tried to inject into yet.
 
-- Oh, and it might be usefull to have a look at `sqlite_master`.
+- Oh, and it might be useful to have a look at `sqlite_master`.
 
 
 
@@ -61,3 +61,4 @@ This problem is running at http://mustard.stt.rnl.tecnico.ulisboa.pt:12102
 The admin was in a hurry but he managed to fix the login and update profile problems! He just lacked the time to fix the search bar injection... but to prevent it from being exploited the `admin` just stopped showing the blog posts.
 
 - Can you still exploit it??
+- `requests` package for Python might be useful for this challenge
