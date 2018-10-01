@@ -25,7 +25,7 @@ We will start with a simple problem of direct access to the database and will th
 
 ### Task 1.1. Look at the website's functionality. Can you find a SQLi vulnerability?
 
-Whenever looking for a SQLi we should first find the fileds that are injectable.
+Whenever looking for a SQLi we should first find the fields that are injectable.
 
 - Can you find them?
 
@@ -36,18 +36,20 @@ Whenever looking for a SQLi we should first find the fileds that are injectable.
 
 Create your own user. __DO NOT USE HERE A MEANINGFULL PASSWORD! THIS SITE IS COMPLETELY BROKEN!!!!__
 
-I heard that there is a contest going on that might make you rich. Do you want to be rich? Get the JACKPOT! It is different one for every player.
+We heard that there is a lottery going on that might make you rich. Do you want to be rich? Get the JACKPOT! It is different one for every player.
 
-- But how come as your tokens are _readonly_?... It would be so much easier if we could just update _tokens_...
+- But how come as your tokens are _readonly_?... It would be so much easier if we could just get more _tokens_...
+
+- Oh, and by the way we know that you usually comment out the rest of the lines with `--` to bypass some checks. Don't try it. We are covered on this.
 
 
 ### Task 1.3. And now for some really cool stuff.
 
-Are there any other interesting informations in this website? I have heard that there is a juicy secret blogpost yet to be released. Can you find it?
+Are there any other interesting informations in this website? We have heard that there is a juicy secret blogpost yet to be released. Can you find it?
 
 - Are there any other vulnerable input fields? Look for a place where you haven't tried to inject into yet.
 
-- Oh, and it might be useful to have a look at `sqlite_master`.
+- Oh, and it might be useful to have a look at `sqlite_master`. Someone mentioned `tbl_name` and `sql` but we have no clue of what this is.
 
 
 
@@ -60,5 +62,8 @@ This problem is running at http://mustard.stt.rnl.tecnico.ulisboa.pt:12102
 
 The admin was in a hurry but he managed to fix the login and update profile problems! He just lacked the time to fix the search bar injection... but to prevent it from being exploited the `admin` just stopped showing the blog posts.
 
-- Can you still exploit it??
-- `requests` package for Python might be useful for this challenge
+- Can you still exploit it?
+
+- Is there any other information that can be extracted from the database?
+
+- `requests` package for Python might be useful for this challenge as you might need to do some scripting.
