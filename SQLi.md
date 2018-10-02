@@ -66,4 +66,4 @@ The admin was in a hurry but he managed to fix the login and update profile prob
 
 - Is there any other information that can be extracted from the database?
 
-- `requests` package for Python might be useful for this challenge as you might need to do some scripting.
+- `requests` package for Python might be useful for this challenge as you might need to do some scripting. Look at some templates [here](https://github.com/pedromigueladao/SSof/blob/master/requests_template.py)
