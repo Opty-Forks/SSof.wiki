@@ -67,3 +67,21 @@ The admin was in a hurry but he managed to fix the login and update profile prob
 - Is there any other information that can be extracted from the database?
 
 - `requests` package for Python might be useful for this challenge as you might need to do some scripting. Look at some templates [here](https://github.com/pedromigueladao/SSof/blob/master/requests_template.py)
+
+```python
+import requests
+
+SERVER='http://mustard.stt.rnl.tecnico.ulisboa.pt:12102/'
+
+#### GET REQUESTS
+params = {'search' : 'lorem'}
+headers = {'user-agent': 'my-app/0.0.1', 'Content-Type': 'application/json'}
+
+r = requests.get(SERVER, params=params, headers=headers)
+
+#### ANSWERS
+print 'status     : ', r.status_code
+print 'headers    : ', r.headers
+print 'cookies    : ', r.cookies
+print 'html       : ', r.text
+```
