@@ -121,7 +121,7 @@ sudo chmod u+s access
 
 Can you see the differences? Do you notice any differences and in particular what checks does the `access` function perform? And `fopen`?
 
-## Problem 1
+## Problem 1. A traditional Race
 
 This problem is running at mustard.stt.rnl.tecnico.ulisboa.pt:12201. 
 
@@ -143,3 +143,17 @@ This problem is running at mustard.stt.rnl.tecnico.ulisboa.pt:12201.
         * `kill PID` kills the process with process id `PID`.
     2. always keep a copy of your files in your machine. `/tmp` folder will be cleaned often and without advance notice so do not expect your folder to be there for a long period.
     3. we may reboot this machine without notice. Read 2.
+
+
+## Problem 2. Race conditions exist everywhere
+
+This is an example where _race conditions_ are not just changing symbolic links from one place to another. 
+
+Look at the source of this challenge and see what is wrong.
+Clearly the _atomicity_ (intended) property of this challenge is broken. Exploit it.
+
+## Problem 3. Pickles in a seri(al)ous race
+
+This is a tough challenge for hungry students. Look at the source code and Google for problems that might occur when serialization is controlled by user.
+
+Then, just win the race.
