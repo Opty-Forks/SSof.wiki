@@ -3,8 +3,8 @@
 - [Virtual Machine Details](VM)
 	* [Using Burp Suite as a Web Proxy](Burp)
 - Web
-	* [Cross Site Scripting (XSS)](XSS)
-	* [Cross Site Request Forgery (CSRF)](CSRF)
-	* [SQL Injection](SQLi)
-	* [Race Conditions](RaceConditions)
-	* [Buffer Overflows](BufferOverflows)
+	* [Lab 1 - Cross Site Scripting (XSS)](XSS)
+	* [Lab 1 - Cross Site Request Forgery (CSRF)](CSRF)
+	* [Lab 2 - SQL Injection](SQLi)
+- [Lab 3 - Race Conditions](RaceConditions)
+- [Lab 4 - Buffer Overflows](BufferOverflows)
