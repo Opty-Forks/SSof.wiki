@@ -21,14 +21,23 @@ To disable ASLR we do it for the whole system:
 
 __Disable ASLR:__}__ `echo 0 | sudo tee /proc/sys/kernel/randomize_va_space`
 
-Disable ASLR now as we need it for all our exercises.
+
 
 # Setup
 
 These exercises will run on the machine downloaded for the first lab.
 
+Disable ASLR now as we need it for all our exercises.
 
-## Task~1 -- Exercises with No Protection
+__If you are working on a VM other than the one we provided you, make sure you have 32-bit libraries installed__
+
+    sudo dpkg --add-architecture i386 &&
+    sudo apt-get update &&
+    sudo dpkg --configure -a &&
+    sudo apt-get install libseccomp-dev:i386 seccomp:i386 libc6-dev-i386
+
+
+## Task 1 -- Exercises with No Protection
 
 ## 0-Simple Overflow
 
