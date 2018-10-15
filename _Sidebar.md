@@ -7,3 +7,4 @@
 	* [Cross Site Request Forgery (CSRF)](CSRF)
 	* [SQL Injection](SQLi)
 	* [Race Conditions](RaceConditions)
+	* [Buffer Overflows](BufferOverflows)
