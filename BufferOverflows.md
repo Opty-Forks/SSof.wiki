@@ -40,9 +40,11 @@ __If you are working on a VM other than the one we provided you, make sure you h
     sudo apt-get install libseccomp-dev:i386 seccomp:i386 libc6-dev-i386
 
 
+___
+
 ## Task 1 -- Exercises with No Protection
 
-## 0-Simple Overflow
+### 0-Simple Overflow
 
 Let us start with program `00_simple.c`. The goal of this attack is to print the message `YOU WIN!!!` in the screen. How can we de it?
 
@@ -52,7 +54,7 @@ Let us start with program `00_simple.c`. The goal of this attack is to print the
 This file was compiled with no-canaries and is running at `nc mustard.stt.rnl.tecnico.ulisboa.pt 9990`.
 
 
-## 1-Match an Exact Value
+### 1-Match an Exact Value
 
 Now that you know how to overflow a buffer, can you do it with an exact value?. `01_match.c` file was compiled with no-canaries. The goal of this attack is to print the `Congratulations` message in the screen. Can you do it?
 
@@ -62,7 +64,7 @@ Now that you know how to overflow a buffer, can you do it with an exact value?. 
 
 This challenge is running at `nc mustard.stt.rnl.tecnico.ulisboa.pt 9991`.
 
-## 2-Calling Functions
+### 2-Calling Functions
 
 Ok, we already know how to overflow a buffer in a controlled way and change variables. But can I call a function that is not called anywhere in our code?
 File `02_functions.c` was compiled with no-canaries. The goal of this attack is to call function `win` and print the `Congratulations` message on the screen. Can you do it?
@@ -72,7 +74,7 @@ File `02_functions.c` was compiled with no-canaries. The goal of this attack is 
 
 This challenge is running at `nc mustard.stt.rnl.tecnico.ulisboa.pt 9992`.
 
-## 3-Return Address
+### 3-Return Address
 
 We now know everything about the stack and how to change its values, change the functions that are called and so on.
 But can I call a function _even if NO function is called_ anywhere in our code?
@@ -86,7 +88,7 @@ File `03_return.c` was compiled with no-canaries.  The goal of this attack is to
 This challenge is running at `nc mustard.stt.rnl.tecnico.ulisboa.pt 9993`.
 
 
-## 4-Unhauthorized Access
+### 4-Unhauthorized Access
 
 The goal of this attack is to gain access to the system without introducing the correct password. Can you do it?
 Elaborate on Exercise~1.
@@ -94,7 +96,7 @@ Elaborate on Exercise~1.
 File `04_auth.c` was compiled with no-canaries and is running at `nc mustard.stt.rnl.tecnico.ulisboa.pt 9994`.
 
 
-## 5-Unhauthorized Access
+### 5-Unhauthorized Access
 
 The goal of this attack is again to gain access to the system without introducing the correct password. But now, we have changed lines 8 and 9 of the previous challenge. Can you still do it?
 Elaborate on Exercise~3.
@@ -102,14 +104,14 @@ Elaborate on Exercise~3.
 File `05_auth2.c` was compiled with no-canaries and is running at `nc mustard.stt.rnl.tecnico.ulisboa.pt 9995`.
 
 
-## 6-Game of Chance
+### 6-Game of Chance
 
 We have now a more serious game. Can you make a profit out of the house? Can you win the jackpot?
 
 File `06_game_of_chance.c` was compiled with no-canaries and is running at `nc mustard.stt.rnl.tecnico.ulisboa.pt 9995`.
 
 
-## 7-Injecting ShellCode (Week 2)
+### 7-Injecting ShellCode (Week 2)
 
 Congratulations, you now know how to change the values of your stack variables, and to modify the expected flow of execution of a program. But can we do more? Can we exploit buffer-overflows to run arbitrary code?
 
@@ -151,7 +153,7 @@ ___
 
 ## Task 2 -- Exercises with Active Protection
 
-## 8-Welcome to your first ret2libc (Week 2)
+### 8-Welcome to your first ret2libc (Week 2)
 
 Enough. Now you can no longer execute code in the stack. Can you still call `/bin/sh`?
 
@@ -165,7 +167,7 @@ _Tip:_ You can use `pwntools` instruction `elf.symbols['fn']`  to look get the a
 _Tip2:_ It might be worth reading [this](https://www.shellblade.net/docs/ret2libc.pdf), in particular how the stack frame has to be constructed (middle page 7-top page 11)
 
 
-## 9-ASLR (Week 2)
+### 9-ASLR (Week 2)
 
 Now everything changes in each run given that ASLR is enabled. The stack and the code are always in a different place. Can you still win the game? (with some help from our friends...)
 
@@ -174,7 +176,7 @@ Do not forget to __enable__ ALSR to run this challenge locally (and disable it a
 File `01_aslr_leak.c` was compiled with no-canaries but does not allow execution in the stack (XP enabled). It is running at `nc mustard.stt.rnl.tecnico.ulisboa.pt 10151`.
 
 
-## 10-Canaries (Week 2)
+### 10-Canaries (Week 2)
 
 Canaries are in place to protect us and prevent buffer overflows. Really?
 
@@ -182,24 +184,25 @@ _Do not forget to disable ALSR again._
 
 File `01_canary_basic.c` was compiled with canaries and does not allow execution in the stack (XP enabled). It is running at `nc mustard.stt.rnl.tecnico.ulisboa.pt 10201`.
 
+___
 
 ## Task 3 -- Follow-up Exercises with Active Protection
 
-## 11-More Canaries (Week 2-Extra)
+### 11-More Canaries (Week 2-Extra)
 
 Oh _10-Canaries_ was just to easy. Now we will not leak the canary for you. Good luck!
 
 File `02_canary_leak.c` was compiled with canaries and does not allow execution in the stack (XP enabled). It is running at `nc mustard.stt.rnl.tecnico.ulisboa.pt 10202`.
 
 
-## 12-EvenMore Canaries (Week 2-Extra)
+### 12-EvenMore Canaries (Week 2-Extra)
 
 You will never be able to suceed in this challenge. Do not even try.
 
 File `03_param_change.c` was compiled with canaries and does not allow execution in the stack (XP enabled). It is running at `nc mustard.stt.rnl.tecnico.ulisboa.pt 10203`.
 
 
-## 13-ASLR++ (Week 2-Extra)
+### 13-ASLR++ (Week 2-Extra)
 
 Follow-up of _9-ASLR_. Our friends provided you to much help leaking the address of the function. Can you do it on your own? Everything is changing again in each run given that ASLR is enabled.
 
@@ -208,7 +211,7 @@ Do not forget to __enable__ ALSR to run this challenge locally (and disable it a
 File `02_aslr2_leak.c` was compiled with no-canaries but does not allow execution in the stack (XP enabled). It is running at `nc mustard.stt.rnl.tecnico.ulisboa.pt 10152`.
 
 
-## 14-ROP (Week 2-Extra)
+### 14-ROP (Week 2-Extra)
 
 Follow-up of _8-Welcome to your first ret2libc_. Calling `system` was just to simple. We removed it from our `bin`. Can you still do it without `system`?
 
@@ -219,7 +222,7 @@ _Tip:_ Have you heard of `ROPGadget`? It might be useful to generate the ROP-cha
 File `05_rop_get_shell` was compiled with no-canaries but does not allow execution in the stack (XP enabled). It is running at `nc mustard.stt.rnl.tecnico.ulisboa.pt 10105`.
 
 
-## 15-18-Fun with ShellCode (Week 2-Extra++)
+### 15-18-Fun with ShellCode (Week 2-Extra++)
 
 In challenge _7-Injecting ShellCode_ we gave you the shellcode you needed to get a shell. But can you play and write your own shellcode?
 
