@@ -162,12 +162,17 @@ Enough. Now you can no longer execute code in the stack. Can you still call `/bi
 
 File `01_retlibc.c` was compiled with no-canaries but does not allow execution in the stack (XP enabled). It is running at `nc mustard.stt.rnl.tecnico.ulisboa.pt 10101`.
 
-_Tip:_ You can use `pwntools` instruction `elf.symbols['fn']`  to look get the address of function `fn` in binary `bin`.
+_Tip:_ You can use `pwntools` instruction `elf.symbols['fn']`  to get the address of function `fn` in binary `bin` and `next(elf.search(string))` for the address of the occurrence of `string` in the binary.
 
     from pwn import *
 
+    context.arch = 'i386'
+    context.os = 'linux'
+
     elf = ELF('./bin')
-    elf.symbols['fn']
+    addr_fn = elf.symbols['fn']
+    addr_string = next(elf.search(string))
+
 
 _Tip2:_ It might be worth reading [this](https://www.shellblade.net/docs/ret2libc.pdf), in particular how the stack frame has to be constructed (middle page 7-top page 11)
 
