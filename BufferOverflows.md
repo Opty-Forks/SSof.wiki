@@ -25,6 +25,7 @@ __Disable ASLR:__ `echo 0 | sudo tee /proc/sys/kernel/randomize_va_space`
 
 __Enable ASLR:__ `echo 2 | sudo tee /proc/sys/kernel/randomize_va_space`
 
+Interact with the server: [netcat_template.py](https://raw.githubusercontent.com/pedromigueladao/SSof/master/netcat_template.py)
 
 # Setup
 
@@ -121,6 +122,8 @@ _Tip:_ Recall that your `ebp` is not the same as ours. Our `ebp` is somewhere be
 
 _Tip2:_ You can use `pwntools` to generate your shellcode. Just write the assembly instructions and use the `asm` instruction. Below is a sample of shellcode that calls `/bin/sh`.
 
+    from pwn import *
+    
     context.arch = 'i386'
     context.os = 'linux'
     
@@ -160,6 +163,8 @@ Enough. Now you can no longer execute code in the stack. Can you still call `/bi
 File `01_retlibc.c` was compiled with no-canaries but does not allow execution in the stack (XP enabled). It is running at `nc mustard.stt.rnl.tecnico.ulisboa.pt 10101`.
 
 _Tip:_ You can use `pwntools` instruction `elf.symbols['fn']`  to look get the address of function `fn` in binary `bin`.
+
+    from pwn import *
 
     elf = ELF('./bin')
     elf.symbols['fn']
@@ -283,6 +288,8 @@ ___
 
 
 ## Extras - Some `pwntools` commands
+
+* `from pwn import` --- load `pwntools` library.
 
 * `p32(address)` --- writes address `0xAABBCCDD` as a string in little-endian `DDCCBBAA`.
 
