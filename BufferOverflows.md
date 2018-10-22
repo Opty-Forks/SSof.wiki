@@ -19,8 +19,11 @@ __Disable XP:__ `gcc vuln.c -o vuln -z execstack`
 
 To disable ASLR we do it for the whole system:
 
-__Disable ASLR:__}__ `echo 0 | sudo tee /proc/sys/kernel/randomize_va_space`
+__Disable ASLR:__ `echo 0 | sudo tee /proc/sys/kernel/randomize_va_space`
 
+To enable ASLR we do it for the whole system:
+
+__Disable ASLR:__ `echo 2 | sudo tee /proc/sys/kernel/randomize_va_space`
 
 
 # Setup
@@ -105,6 +108,77 @@ We have now a more serious game. Can you make a profit out of the house? Can you
 
 File `06_game_of_chance.c` was compiled with no-canaries and is running at `nc mustard.stt.rnl.tecnico.ulisboa.pt 9995`.
 
+
+## 7-Injecting ShellCode (Week 2)
+
+Suppose now that the function you want to run is not available in your `bin`. Can you run arbitrary code?
+
+File `06_classic_shellcode.c` was compiled with no-canaries and allows execution in the stack. It is running at `nc mustard.stt.rnl.tecnico.ulisboa.pt 10006`.
+
+_Tip:_ You can use `pwntools` to generate your shellcode. Just write the assembly instructions and use the `asm` instruction. Below is a sample of shellcode that calls `/bin/sh`.
+
+    context.arch = 'i386'
+    context.os = 'linux'
+    
+    # My /bin/sh shellcode
+    shellcode = asm(\
+    """
+        xor eax, eax
+        push eax
+        push 0x68732f2f
+        push 0x6e69622f
+        mov ebx, esp
+        mov ecx, eax
+        mov edx, eax
+        mov al, 11
+        int 0x80
+
+        xor eax, eax
+        inc eax
+        int 0x80
+    """)
+
+_Tip2:_ To run shelcode challenges you need to install `seccomp` library
+
+    sudo apt-get install libseccomp-dev:i386 seccomp:i386 libc6-dev-i386
+
+___
+
+## Task 2 -- Exercises with Active Protection
+
+## 8-Welcome to your first ret2libc (Week 2)
+
+Now you cannot execute code in the stack. Can you still call `/bin/sh`?
+
+File `01_retlibc.c` was compiled with no-canaries but does not allow execution in the stack (XP enabled). It is running at `nc mustard.stt.rnl.tecnico.ulisboa.pt 10101`.
+
+_Tip:_ You can use `pwntools` instruction `elf.symbols['fn']`  to look get the address of function `fn` in binary `bin`.
+
+    elf = ELF('./bin')
+    elf.symbols['fn']
+
+
+## 9-ASLR (Week 2)
+
+Now everything changes in each run given that ASLR is enabled. Can you still win the game? (with some help from our friends...)
+
+Do not foget to __enable__ ALSR for this challenge (and disable afterwards).
+
+File `01_aslr_leak.c` was compiled with no-canaries but does not allow execution in the stack (XP enabled). 
+It is running at `nc mustard.stt.rnl.tecnico.ulisboa.pt 10151`.
+
+
+## 10-Canaries (Week 2)
+
+And canaries prevent buffer overflows. Really?
+
+Do not foget to disable ALSR again.
+
+File `01_canary_basic.c` was compiled with and does not allow execution in the stack (XP enabled). 
+It is running at `nc mustard.stt.rnl.tecnico.ulisboa.pt 10201`.
+
+
+
 ___
 
 
@@ -122,6 +196,8 @@ Example:
 `python -c 'print "\x48\x31\xc0\x48" + "\x90" * 30 + "\x7f\x00\x00"' > input-exerciseX.txt`
 
 `./file < input-exerciseX.txt`
+
+___
 
 ## Extras - Some GDB commands
 
@@ -151,3 +227,11 @@ Example:
 
 ___
 
+
+## Extras - Some `pwntools` commands
+
+* `p32(address)` --- writes address `0xAABBCCDD` as a string in little-endian `DDCCBBAA`.
+
+* `elf = ELF('./bin')` --- reads ELF binary `bin`
+
+* `elf.symbols['fn']` --- returns the address of function `fn` in the binary (previously read to var `elf`)
