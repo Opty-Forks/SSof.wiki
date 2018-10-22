@@ -114,6 +114,8 @@ File `06_game_of_chance.c` was compiled with no-canaries and is running at `nc m
 
 ### 7-Injecting ShellCode (Week 2)
 
+_You may want to do Exercices 9 and 10 before this one_
+
 Congratulations, you now know how to change the values of your stack variables, and to modify the expected flow of execution of a program. But can we do more? Can we exploit buffer-overflows to run arbitrary code?
 
 Suppose that the function you want to run is not available in your `bin`. How do you run arbitrary code?
@@ -157,6 +159,8 @@ ___
 ## Task 2 -- Exercises with Active Protection
 
 ### 8-Welcome to your first ret2libc (Week 2)
+
+_You may want to do Exercices 9 and 10 before this one_
 
 Enough. Now you can no longer execute code in the stack. Can you still call `/bin/sh`?
 
