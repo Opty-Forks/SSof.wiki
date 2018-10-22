@@ -17,13 +17,13 @@ __Disable canaries:__ `gcc vuln.c -o vuln -fno-stack-protector`
 
 __Disable XP:__ `gcc vuln.c -o vuln -z execstack`
 
-To disable ASLR we do it for the whole system:
+__Enable XP:__ `gcc vuln.c -o vuln -z noexecstack`
+
+To disable/enable ASLR we do it for the whole system:
 
 __Disable ASLR:__ `echo 0 | sudo tee /proc/sys/kernel/randomize_va_space`
 
-To enable ASLR we do it for the whole system:
-
-__Disable ASLR:__ `echo 2 | sudo tee /proc/sys/kernel/randomize_va_space`
+__Enable ASLR:__ `echo 2 | sudo tee /proc/sys/kernel/randomize_va_space`
 
 
 # Setup
@@ -111,11 +111,13 @@ File `06_game_of_chance.c` was compiled with no-canaries and is running at `nc m
 
 ## 7-Injecting ShellCode (Week 2)
 
-Suppose now that the function you want to run is not available in your `bin`. Can you run arbitrary code?
+Congratulations, you now know how to change the values of your stack variables, and to modify the expected flow of execution of a program. But can we do more? Can we exploit buffer-overflows to run arbitrary code?
 
-File `06_classic_shellcode.c` was compiled with no-canaries and allows execution in the stack. It is running at `nc mustard.stt.rnl.tecnico.ulisboa.pt 10006`.
+Suppose that the function you want to run is not available in your `bin`. How do you run arbitrary code?
 
-_Tip:_ You can use `pwntools` to generate your shellcode. Just write the assembly instructions and use the `asm` instruction. Below is a sample of shellcode that calls `/bin/sh`.
+_Tip:_ Recall that your `ebp` is not the same as ours. Our `ebp` is somewhere between `0xffffb000` and `0xffffffff`.
+
+_Tip2:_ You can use `pwntools` to generate your shellcode. Just write the assembly instructions and use the `asm` instruction. Below is a sample of shellcode that calls `/bin/sh`.
 
     context.arch = 'i386'
     context.os = 'linux'
@@ -138,9 +140,12 @@ _Tip:_ You can use `pwntools` to generate your shellcode. Just write the assembl
         int 0x80
     """)
 
-_Tip2:_ To run shelcode challenges you need to install `seccomp` library
+_Tip3:_ To run shelcode challenges you need to install `seccomp` library
 
     sudo apt-get install libseccomp-dev:i386 seccomp:i386 libc6-dev-i386
+
+
+File `06_classic_shellcode.c` was compiled with no-canaries and allows execution in the stack. It is running at `nc mustard.stt.rnl.tecnico.ulisboa.pt 10006`.
 
 ___
 
@@ -148,7 +153,7 @@ ___
 
 ## 8-Welcome to your first ret2libc (Week 2)
 
-Now you cannot execute code in the stack. Can you still call `/bin/sh`?
+Enough. Now you can no longer execute code in the stack. Can you still call `/bin/sh`?
 
 File `01_retlibc.c` was compiled with no-canaries but does not allow execution in the stack (XP enabled). It is running at `nc mustard.stt.rnl.tecnico.ulisboa.pt 10101`.
 
@@ -157,26 +162,72 @@ _Tip:_ You can use `pwntools` instruction `elf.symbols['fn']`  to look get the a
     elf = ELF('./bin')
     elf.symbols['fn']
 
+_Tip2:_ It might be worth reading [this](https://www.shellblade.net/docs/ret2libc.pdf), in particular how the stack frame has to be constructed (middle page 7-top page 11)
+
 
 ## 9-ASLR (Week 2)
 
-Now everything changes in each run given that ASLR is enabled. Can you still win the game? (with some help from our friends...)
+Now everything changes in each run given that ASLR is enabled. The stack and the code are always in a different place. Can you still win the game? (with some help from our friends...)
 
-Do not foget to __enable__ ALSR for this challenge (and disable afterwards).
+Do not forget to __enable__ ALSR to run this challenge locally (and disable it afterwards).
 
-File `01_aslr_leak.c` was compiled with no-canaries but does not allow execution in the stack (XP enabled). 
-It is running at `nc mustard.stt.rnl.tecnico.ulisboa.pt 10151`.
+File `01_aslr_leak.c` was compiled with no-canaries but does not allow execution in the stack (XP enabled). It is running at `nc mustard.stt.rnl.tecnico.ulisboa.pt 10151`.
 
 
 ## 10-Canaries (Week 2)
 
-And canaries prevent buffer overflows. Really?
+Canaries are in place to protect us and prevent buffer overflows. Really?
 
-Do not foget to disable ALSR again.
+_Do not forget to disable ALSR again._
 
-File `01_canary_basic.c` was compiled with and does not allow execution in the stack (XP enabled). 
-It is running at `nc mustard.stt.rnl.tecnico.ulisboa.pt 10201`.
+File `01_canary_basic.c` was compiled with canaries and does not allow execution in the stack (XP enabled). It is running at `nc mustard.stt.rnl.tecnico.ulisboa.pt 10201`.
 
+
+## Task 3 -- Follow-up Exercises with Active Protection
+
+## 11-More Canaries (Week 2-Extra)
+
+Oh _10-Canaries_ was just to easy. Now we will not leak the canary for you. Good luck!
+
+File `02_canary_leak.c` was compiled with canaries and does not allow execution in the stack (XP enabled). It is running at `nc mustard.stt.rnl.tecnico.ulisboa.pt 10202`.
+
+
+## 12-EvenMore Canaries (Week 2-Extra)
+
+You will never be able to suceed in this challenge. Do not even try.
+
+File `03_param_change.c` was compiled with canaries and does not allow execution in the stack (XP enabled). It is running at `nc mustard.stt.rnl.tecnico.ulisboa.pt 10203`.
+
+
+## 13-ASLR++ (Week 2-Extra)
+
+Follow-up of _9-ASLR_. Our friends provided you to much help leaking the address of the function. Can you do it on your own? Everything is changing again in each run given that ASLR is enabled.
+
+Do not forget to __enable__ ALSR to run this challenge locally (and disable it afterwards).
+
+File `02_aslr2_leak.c` was compiled with no-canaries but does not allow execution in the stack (XP enabled). It is running at `nc mustard.stt.rnl.tecnico.ulisboa.pt 10152`.
+
+
+## 14-ROP (Week 2-Extra)
+
+Follow-up of _8-Welcome to your first ret2libc_. Calling `system` was just to simple. We removed it from our `bin`. Can you still do it without `system`?
+
+_Do not forget to disable ALSR again._
+
+_Tip:_ Have you heard of `ROPGadget`? It might be useful to generate the ROP-chain for this challenge.
+
+File `05_rop_get_shell` was compiled with no-canaries but does not allow execution in the stack (XP enabled). It is running at `nc mustard.stt.rnl.tecnico.ulisboa.pt 10105`.
+
+
+## 15-18-Fun with ShellCode (Week 2-Extra++)
+
+In challenge _7-Injecting ShellCode_ we gave you the shellcode you needed to get a shell. But can you play and write your own shellcode?
+
+_Tip:_ To run shelcode challenges you need to install `seccomp` library
+
+    sudo apt-get install libseccomp-dev:i386 seccomp:i386 libc6-dev-i386
+    
+These for challenges are `1_read_secret_local.c`, `2_read_global_secret.c`, `3_call_func.c`, `4_call_func_params.c` and are running at `nc mustard.stt.rnl.tecnico.ulisboa.pt 10001` to `10004`.
 
 
 ___
