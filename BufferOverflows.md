@@ -109,7 +109,7 @@ File `05_auth2.c` was compiled with no-canaries and is running at `nc mustard.st
 
 We have now a more serious game. Can you make a profit out of the house? Can you win the jackpot?
 
-File `06_game_of_chance.c` was compiled with no-canaries and is running at `nc mustard.stt.rnl.tecnico.ulisboa.pt 9995`.
+File `06_game_of_chance.c` was compiled with no-canaries and is running at `nc mustard.stt.rnl.tecnico.ulisboa.pt 9996`.
 
 
 ### 7-Injecting ShellCode (Week 2)
