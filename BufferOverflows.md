@@ -47,7 +47,7 @@ ___
 
 ### 0-Simple Overflow
 
-Let us start with program `00_simple.c`. The goal of this attack is to print the message `YOU WIN!!!` in the screen. How can we de it?
+Let us start with program `00_simple.c`. The goal of this attack is to print the message `YOU WIN!!!` in the screen. How can we do it?
 
 * Recall how variables are recorded in the stack; can variable `buffer` interfere with variable `control`?
 * You might want to use GDB to see where `buffer` and `control` are stored in memory. Look at the end of this document for a list of basic GDB commands.

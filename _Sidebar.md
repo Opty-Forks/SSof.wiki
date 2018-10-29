@@ -8,3 +8,4 @@
 	* [Lab 2 - SQL Injection](SQLi)
 - [Lab 3 - Race Conditions](RaceConditions)
 - [Lab 4 - Buffer Overflows](BufferOverflows)
+- [Lab 6 - Format Strings](FormatStrings)
