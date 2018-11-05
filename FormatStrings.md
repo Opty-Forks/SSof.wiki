@@ -3,7 +3,7 @@
 For this lab we propose a series of simple format string exercises `00_format.c` to `08_format_return.c` 
 
 The goal of this session is to analyse and exploit format-strings vulnerabilities.
-Formta String Vulnerabilities exist whenever a `printf` is improperly used and the format string is controlled by the adversary. This allows reading arbitrary memory content, write to arbitrary memory content, and hijack of the execution control flow.
+Format String Vulnerabilities exist whenever a `printf` is improperly used and the format string is controlled by the adversary. This allows reading arbitrary memory content, write to arbitrary memory content, and hijack of the execution control flow.
 
 Interact with the server: [netcat_template.py](https://raw.githubusercontent.com/pedromigueladao/SSof/master/netcat_template.py)
 
