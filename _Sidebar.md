@@ -9,4 +9,4 @@
 - [Lab 3 - Race Conditions](RaceConditions)
 - [Lab 4 - Buffer Overflows](BufferOverflows)
 - [Lab 6 - Format Strings](FormatStrings)
-- [Lab 7 - Reverse Enginneering](ReverseEngineering)
+- [Lab 7 - Reverse Enginneering](Reverse)
