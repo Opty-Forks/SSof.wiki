@@ -93,7 +93,7 @@ _Method:_
 
 1. Interact (as before) to get some information.
 
-2. Open it in dissassembler.
+2. Open it in a dissassembler.
     - Is everything equal to the previous challenge? What happens when you try to use `gdb` to debug the binary?
     - Have you tried `ltrace`?
     - Well, Google search `ptrace anti-debugging`.
@@ -104,3 +104,26 @@ _Method:_
 @NOTE
 
 - Open the binary in write mode to ensure the patches you want are applied. If debugging is still not working afterwards, reopen the file and ensure that you indeed wrote what you intended. Cutter can be a bit buggy sometimes.
+
+# Problem 0x6 - Everything changes at runtime
+
+_Goal_: Statically reverse a more 'complex' function
+
+_Method_:
+
+1. Interact (as before) to get some information.
+
+2. Open it in a dissassembler.
+    - How is the flag being checked?
+    - This time a dynamic approach would be harder as the check function returns as soon as a single character is wrong. _If you want to try it this way look at how to script the radare2 debugger with `r2pipe`_.
+    - An easier solution is to reverse the `check_flag` function.
+
+3. Reversing the `check_flag` function statically:
+    - Understand the function in general. Where is the loop?
+    - Understand what is happening before the loop..
+    - Now to the fun part! The loop...
+        - understand the typical loop variables;
+        - identify the `i` and the stop condition(s);
+        - in Cutter you can rename the variables by clicking
+        `Shift+n` over a variable.
+    - When you understand what is happening you can write a C or python script that implements the inverse function of `check_flag`.
