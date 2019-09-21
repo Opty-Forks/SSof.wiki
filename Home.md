@@ -20,7 +20,7 @@ In order to play these challenges and access the scoreboard you have to be conne
 
 __Never run potential malicious content in your machine. You must install a VM as a basic form of sandboxing.__
 
-You must have a VM with the appropriate tools installed. You can use your own VM, or use the one we provide you [here (4GB)](https://storage.ssof.rnl.tecnico.ulisboa.pt/ubuntu_ssof.ova).
+You must have a VM with the appropriate tools installed. __You can use your own VM__, or use the one we provide you [here (4GB)](https://storage.ssof.rnl.tecnico.ulisboa.pt/ubuntu_ssof.ova).
 
     SHA1SUM: 391a9de81f4c8a4f729a8380a9edddc340b8a8eb
 
@@ -32,7 +32,7 @@ More details about installing instructions, login details, and list of installed
 
 # 3. Scoreboard
 
-This year's labs we will have a [scoreboard](https://scoreboard.ssof.rnl.tecnico.ulisboa.pt/) where you should submit the solutions for your challenges. You need a `@tecnico.ulisboa.pt` or `@ist.utl.pt` e-mail in order to register. If you do not have one, please [contact us](mailto:pedro.adao@tecnico.ulisboa.pt).
+This year's labs we will have a [scoreboard](https://scoreboard.ssof.rnl.tecnico.ulisboa.pt/) where you should submit the solutions for your challenges. You need a `@tecnico.ulisboa.pt` or `@ist.utl.pt` e-mail in order to register. If you do not have one, please [contact us](mailto:pedro.adao@tecnico.ulisboa.pt). __Do not use an important password in the scoreboard.__
 
 All challenges will run on machine `mustard.stt.rnl.tecnico.ulisboa.pt`. Each challenge will run on a specific port that will be given to you as part of the challenge.
 
