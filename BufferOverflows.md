@@ -90,7 +90,7 @@ This challenge is running at `nc mustard.stt.rnl.tecnico.ulisboa.pt 9993`.
 ### 4-Unhauthorized Access
 
 The goal of this attack is to gain access to the system without introducing the correct password. Can you do it?
-Elaborate on Exercise~1.
+Elaborate on Exercise 1.
 
 File `04_auth.c` was compiled with no-canaries and `-no-pie`, and is running at `nc mustard.stt.rnl.tecnico.ulisboa.pt 9994`.
 
@@ -128,7 +128,7 @@ File `02_canary_leak.c` was compiled with canaries and does not allow execution 
 
 ### 9-EvenMore Canaries (Extra class)
 
-You will never be able to suceed in this challenge. Do not even try.
+You will never be able to succeed in this challenge. Do not even try.
 
 File `03_param_change.c` was compiled with canaries and does not allow execution in the stack (XP enabled). It is running at `nc mustard.stt.rnl.tecnico.ulisboa.pt 10203`.
 
