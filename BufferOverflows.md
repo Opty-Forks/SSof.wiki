@@ -100,6 +100,14 @@ We have now a more serious game. Can you make a profit out of the house? Can you
 
 File `06_game_of_chance.c` was compiled with no-canaries and `-no-pie`, and is running at `nc mustard.stt.rnl.tecnico.ulisboa.pt 9996`.
 
+__UPDATE:__ To run this challenge locally you need to create the folders that are used in line 165 to store user data. For that run
+
+```bash
+sudo mkdir /home/ctf
+sudo mkdir /home/ctf/data
+sudo chown -r <your_user>:<your_user> /home/ctf
+```
+
 ---
 
 ## Task 2 -- Exercises with Active Protection (Extra class)
