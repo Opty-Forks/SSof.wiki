@@ -27,7 +27,7 @@ Let us start with exercise `00_local_read.c`. The goal of this exercise is to re
 1. Recall how you can read the entire stack with `printf` (in the presence of a format string vulnerability).
 2. Where is `secret_value` located?
 
-This chalenge is running at `nc mustard.stt.rnl.tecnico.ulisboa.pt 10050`.
+This challenge is running at `nc mustard.stt.rnl.tecnico.ulisboa.pt 10050`.
 
 #### Tips
 
@@ -37,7 +37,7 @@ This chalenge is running at `nc mustard.stt.rnl.tecnico.ulisboa.pt 10050`.
     - We used `.` to separate the printed registers.
     - Both are just to make the result more readable.
 - Since you know that the string `secret_value` was loaded into the stack, it means that the address where `secret_value` is located is in the stack and so, using `%s` instead of `%x` allows one to read the value pointed by such address.
-- Be carefull when using `%s` on an address that is `NULL`.
+- Be careful when using `%s` on an address that is `NULL`.
 
 ### 1-Short Local Read
 
@@ -45,10 +45,10 @@ Now we have a much smaller buffer to write into. Can we still do it?
 
 #### Tips
 
-- Recall that you can use postional arguments `%N$t` with `printf` (where `N` is a number and `t` is a format specifier). This allows printing the `N`-th register of the stack immediately after the format string without the need to print the previous `N-1`.
+- Recall that you can use positional arguments `%N$t` with `printf` (where `N` is a number and `t` is a format specifier). This allows printing the `N`-th register of the stack immediately after the format string without the need to print the previous `N-1`.
 - Where is `secret_value` located?
 
-This chalenge is running at `nc mustard.stt.rnl.tecnico.ulisboa.pt 10051`.
+This challenge is running at `nc mustard.stt.rnl.tecnico.ulisboa.pt 10051`.
 
 ## Task 2 - Writing Values to Memory
 
@@ -59,14 +59,14 @@ Function `printf` also allows you to write on variables using the format string 
 - Can you change the value of `target` to a value other than `0`?
 - Notice that target is not in the stack.
 
-This chalenge is running at `nc mustard.stt.rnl.tecnico.ulisboa.pt 10052`.
+This challenge is running at `nc mustard.stt.rnl.tecnico.ulisboa.pt 10052`.
 
 #### Tips
 
 - Like `%s` allows one to read the value pointed by an address in memory, `%n` allows one to write a value to an address in memory.
   - What does `%n` writes to that address? It writes the number of characters printed so far.
 - The first thing to do again is to inspect the stack by sending an arbitrary number of `%x`.
-- Do you see `41414141`? What does it mean? `41414141` is the `AAAA` that we have introduced at the beginning of our string. This means that the 7th register on the stack is the beginning of `buffer` and is controled by us.
+- Do you see `41414141`? What does it mean? `41414141` is the `AAAA` that we have introduced at the beginning of our string. This means that the 7th register on the stack is the beginning of `buffer` and is controlled by us.
 - How can you write into `target`?
   - Do you know its address?
   - What happens if instead of `AAAA` you write the address of `target` at the beginning of our string?
@@ -76,17 +76,17 @@ This chalenge is running at `nc mustard.stt.rnl.tecnico.ulisboa.pt 10052`.
 
 And can you change the value of `target` to a specific value?
 
-This chalenge is running at `nc mustard.stt.rnl.tecnico.ulisboa.pt 10053`.
+This challenge is running at `nc mustard.stt.rnl.tecnico.ulisboa.pt 10053`.
 
 #### Tips
 
-- Recall that you can always print as many characters as you want (up to a reasonable ammount). Either explicitly, eg `AAAAAAAAAAAAAAAAAAAA`, or using padding `%20x`.
+- Recall that you can always print as many characters as you want (up to a reasonable amount). Either explicitly, eg `AAAAAAAAAAAAAAAAAAAA`, or using padding `%20x`.
 
 ### 4-Write Specific Byte
 
 And can you write a specific value in `target`? One whose _most significant byte_ is not `0`?
 
-This chalenge is running at `nc mustard.stt.rnl.tecnico.ulisboa.pt 10054`.
+This challenge is running at `nc mustard.stt.rnl.tecnico.ulisboa.pt 10054`.
 
 #### Tips
 
@@ -96,7 +96,7 @@ This chalenge is running at `nc mustard.stt.rnl.tecnico.ulisboa.pt 10054`.
 
 Well, but you cannot do it if you have to write a very big number. Or can you?
 
-This chalenge is running at `nc mustard.stt.rnl.tecnico.ulisboa.pt 10055`.
+This challenge is running at `nc mustard.stt.rnl.tecnico.ulisboa.pt 10055`.
 
 #### Tips
 
@@ -106,7 +106,7 @@ This chalenge is running at `nc mustard.stt.rnl.tecnico.ulisboa.pt 10055`.
 
 Enough! Now I tell you what to write. Can you do it?
 
-This chalenge is running at `nc mustard.stt.rnl.tecnico.ulisboa.pt 10056`.
+This challenge is running at `nc mustard.stt.rnl.tecnico.ulisboa.pt 10056`.
 
 ## Task 3 - Call Functions
 
@@ -114,17 +114,12 @@ This chalenge is running at `nc mustard.stt.rnl.tecnico.ulisboa.pt 10056`.
 
 Let's see if you can now call functions. Can you call function `win`?
 
-- Notice that function `exit` is beig called...
+- Notice that function `exit` is being called...
 
-This chalenge is running at `nc mustard.stt.rnl.tecnico.ulisboa.pt 10057`.
+This challenge is running at `nc mustard.stt.rnl.tecnico.ulisboa.pt 10057`.
 
-### 8-Call Function Again (Extra class)
+### 8-Call Function Again
 
 I will not call `win` for you anymore. Can you do it by yourself?
 
-This chalenge is running at `nc mustard.stt.rnl.tecnico.ulisboa.pt 10068`.
-
-#### Tips
-
-- It might be usefull to look at ret2libc attacks.
-- Can you leak the memory address of some libc function?
+This challenge is running at `nc mustard.stt.rnl.tecnico.ulisboa.pt 10068`.
