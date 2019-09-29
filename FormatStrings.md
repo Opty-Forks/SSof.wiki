@@ -1,7 +1,7 @@
 # Format Strings Vulnerability Lab
 
 The goal of this session is to analyse and exploit format-strings vulnerabilities.  
-For this lab we propose a series of simple format string exercises that range from reading values that are stored in the local stack (`00_local_read.c`) to changing the return address of a function (`08_return.c`).
+For this lab we propose a series of simple format string exercises that range from reading values that are stored in the local stack (`00_local_read.c`) to changing the return address of a function (`08_retlibc.c`).
 
 Format String Vulnerabilities exist whenever a `printf(str)` is improperly used and the format string `str` is controlled by the adversary. This allows reading arbitrary memory content, write to arbitrary memory content, and hijack of the execution control flow.
 
