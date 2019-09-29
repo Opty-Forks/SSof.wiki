@@ -30,7 +30,7 @@ __Enable ASLR:__ `echo 2 | sudo tee /proc/sys/kernel/randomize_va_space`
 
 Interact with the server: [netcat_template.py](https://raw.githubusercontent.com/pedromigueladao/SSof/master/netcat_template.py)
 
-# Setup
+## Setup
 
 Start by disabling ASLR in your VM as we need it for all our exercises.
 
@@ -102,11 +102,9 @@ File `06_game_of_chance.c` was compiled with no-canaries and `-no-pie`, and is r
 
 __UPDATE:__ To run this challenge locally you need to create the folders that are used in line 165 to store user data. For that run
 
-```bash
-sudo mkdir /home/ctf
-sudo mkdir /home/ctf/data
-sudo chown -r <your_user>:<your_user> /home/ctf
-```
+    sudo mkdir /home/ctf
+    sudo mkdir /home/ctf/data
+    sudo chown -r <your_user>:<your_user> /home/ctf
 
 ---
 

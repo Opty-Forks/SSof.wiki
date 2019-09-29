@@ -1,54 +1,76 @@
 # Format Strings Vulnerability Lab
 
-For this lab we propose a series of simple format string exercises `00_format.c` to `08_format_return.c` 
+The goal of this session is to analyse and exploit format-strings vulnerabilities.  
+For this lab we propose a series of simple format string exercises that range from reading values that are stored in the local stack (`00_local_read.c`) to changing the return address of a function (`08_return.c`).
 
-The goal of this session is to analyse and exploit format-strings vulnerabilities.
-Format String Vulnerabilities exist whenever a `printf` is improperly used and the format string is controlled by the adversary. This allows reading arbitrary memory content, write to arbitrary memory content, and hijack of the execution control flow.
+Format String Vulnerabilities exist whenever a `printf(str)` is improperly used and the format string `str` is controlled by the adversary. This allows reading arbitrary memory content, write to arbitrary memory content, and hijack of the execution control flow.
 
-Interact with the server: [netcat_template.py](https://raw.githubusercontent.com/pedromigueladao/SSof/master/netcat_template.py)
+To interact with the server you can adapt the following snippet of code: [netcat_template.py](https://raw.githubusercontent.com/pedromigueladao/SSof/master/netcat_template.py)
 
-# Setup
+## Setup
 
 - Notice that these files do not need to be compiled with `-fno-stack-protector` nor `-z execstack` but you need to disable the ASLR for all of them (this is global for the OS)
 
-		echo 0 | sudo tee /proc/sys/kernel/randomize_va_space
+```bash
+echo 0 | sudo tee /proc/sys/kernel/randomize_va_space
+```
 
-Compilation info is at the header of each source file.
+- The information on how each file was compiled is at the header of each source file.
+- Do not know how to use GDB? A quick GDB-101 with a list of basic GDB commands can be found in the sidebar.
 
-
-## Task 1 -- Reading Arbitrary Values from Memory
+## Task 1 - Reading Arbitrary Values from Memory
 
 ### 0-Simple Local Read
 
-Let us start with exercise `00_format.c`. The goal of this attack is to read `secret_value`. How can you do it?
+Let us start with exercise `00_local_read.c`. The goal of this exercise is to read the variable `secret_value`. How can you do it?
 
-* Recall how you can read an entire stack with `printf`.
-* Where is `secret_value` located?
+1. Recall how you can read the entire stack with `printf` (in the presence of a format string vulnerability).
+2. Where is `secret_value` located?
 
 This chalenge is running at `nc mustard.stt.rnl.tecnico.ulisboa.pt 10050`.
 
+#### Tips
+
+- Whenever in the presence of a format string vulnerability, the first thing we do is to try to understand the stack. The idea is to ask for several `%x` for which we did not push the corresponding arguments to the stack. For example, send `AAAA.%08x.%08x.%08x.%08x.%08x.%08x.%08x.%08x.%08x.%08x.%08x.%08x.%08x.%08x.%08x.%08x.%08x.%08x.%08x.%08x`. What will this do?
+  - This will print the string `AAAA` followed by 20 other hex values (one for each `%x`) that correspond to the content of the 20 registers of the stack immediately after the format string of the `printf`.
+    - We used `%08x` to print the values in hex and padded with `0`'s to the left to use 8 characters.
+    - We used `.` to separate the printed registers.
+    - Both are just to make the result more readable.
+- Since you know that the string `secret_value` was loaded into the stack, it means that the address where `secret_value` is located is in the stack and so, using `%s` instead of `%x` allows one to read the value pointed by such address.
+- Be carefull when using `%s` on an address that is `NULL`.
 
 ### 1-Short Local Read
 
 Now we have a much smaller buffer to write into. Can we still do it?
 
-* Recall that you can use postional arguments `%N$t` in `printf` (where `N` is a number and `t` is a format specifier).
-* Where is `secret_value` located?
+#### Tips
+
+- Recall that you can use postional arguments `%N$t` with `printf` (where `N` is a number and `t` is a format specifier). This allows printing the `N`-th register of the stack immediately after the format string without the need to print the previous `N-1`.
+- Where is `secret_value` located?
 
 This chalenge is running at `nc mustard.stt.rnl.tecnico.ulisboa.pt 10051`.
 
-
-## Task 2 -- Writing Values to Memory
+## Task 2 - Writing Values to Memory
 
 ### 2-Write to Memory
 
 Function `printf` also allows you to write on variables using the format string `%n`.
 
-* Can you change the value of `target` to a value other than `0`?
-* Notice that target is not in the stack.
+- Can you change the value of `target` to a value other than `0`?
+- Notice that target is not in the stack.
 
 This chalenge is running at `nc mustard.stt.rnl.tecnico.ulisboa.pt 10052`.
 
+#### Tips
+
+- Like `%s` allows one to read the value pointed by an address in memory, `%n` allows one to write a value to an address in memory.
+  - What does `%n` writes to that address? It writes the number of characters printed so far.
+- The first thing to do again is to inspect the stack by sending an arbitrary number of `%x`.
+- Do you see `41414141`? What does it mean? `41414141` is the `AAAA` that we have introduced at the beginning of our string. This means that the 7th register on the stack is the beginning of `buffer` and is controled by us.
+- How can you write into `target`?
+  - Do you know its address?
+  - What happens if instead of `AAAA` you write the address of `target` at the beginning of our string?
+  - And if your 7th `%` is a `%n` instead of `%08x`?
 
 ### 3-Write Specific Value
 
@@ -56,6 +78,9 @@ And can you change the value of `target` to a specific value?
 
 This chalenge is running at `nc mustard.stt.rnl.tecnico.ulisboa.pt 10053`.
 
+#### Tips
+
+- Recall that you can always print as many characters as you want (up to a reasonable ammount). Either explicitly, eg `AAAAAAAAAAAAAAAAAAAA`, or using padding `%20x`.
 
 ### 4-Write Specific Byte
 
@@ -63,6 +88,9 @@ And can you write a specific value in `target`? One whose _most significant byte
 
 This chalenge is running at `nc mustard.stt.rnl.tecnico.ulisboa.pt 10054`.
 
+#### Tips
+
+- You can apply modifiers to format strings, eg `%hhn`, to write a single byte.
 
 ### 5-Write Big Numbers
 
@@ -70,30 +98,33 @@ Well, but you cannot do it if you have to write a very big number. Or can you?
 
 This chalenge is running at `nc mustard.stt.rnl.tecnico.ulisboa.pt 10055`.
 
+#### Tips
+
+- Do not forget the modifiers `hh` (1 byte) and `h` (2 bytes).
 
 ### 6-Write Given Number
 
-Enough! Now I tell you what to write. Can you so it?
-
-* Do not forget the modifiers `hh` and `h`.
+Enough! Now I tell you what to write. Can you do it?
 
 This chalenge is running at `nc mustard.stt.rnl.tecnico.ulisboa.pt 10056`.
 
-    
+## Task 3 - Call Functions
 
-## Task 3 -- Call Functions
-
-### 7-Call Function
+### 7-Calling Functions
 
 Let's see if you can now call functions. Can you call function `win`?
 
-* Notice that function `exit` is beig called...
+- Notice that function `exit` is beig called...
 
 This chalenge is running at `nc mustard.stt.rnl.tecnico.ulisboa.pt 10057`.
 
+### 8-Call Function Again (Extra class)
 
-## 8-Call Function Again
-
-I will not call `win` for you anymore. Can you do it yourself?
+I will not call `win` for you anymore. Can you do it by yourself?
 
 This chalenge is running at `nc mustard.stt.rnl.tecnico.ulisboa.pt 10068`.
+
+#### Tips
+
+- It might be usefull to look at ret2libc attacks.
+- Can you leak the memory address of some libc function?
