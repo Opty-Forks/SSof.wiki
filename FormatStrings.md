@@ -68,7 +68,7 @@ This challenge is running at `nc mustard.stt.rnl.tecnico.ulisboa.pt 10052`.
 - The first thing to do again is to inspect the stack by sending an arbitrary number of `%x`.
 - Do you see `41414141`? What does it mean? `41414141` is the `AAAA` that we have introduced at the beginning of our string. This means that the 7th register on the stack is the beginning of `buffer` and is controlled by us.
 - How can you write into `target`?
-  - Do you know its address?
+  - Do you know its address?ß
   - What happens if instead of `AAAA` you write the address of `target` at the beginning of our string?
   - And if your 7th `%` is a `%n` instead of `%08x`?
 
@@ -123,3 +123,20 @@ This challenge is running at `nc mustard.stt.rnl.tecnico.ulisboa.pt 10057`.
 I will not call `win` for you anymore. Can you do it by yourself?
 
 This challenge is running at `nc mustard.stt.rnl.tecnico.ulisboa.pt 10068`.
+
+## Summary
+
+The steps to perform a Format String Attack are thus the following:
+
+1. Send `AAAA.%08x.%08x.%08x.%08x.%08x.%08x.%08x.%08x.%08x.%08x.%08x.%08x.%08x.%08x.%08x.%08x.%08x.%08x.%08x.%08x` to read the content of the 20 registers of the stack immediately after the format string of the `printf`.
+2. Is the value in the stack? __Yes__, and suppose that it is the 5th register below the format string.
+    - is it an integer? Then send `%08x.%08x.%08x.%08x.%d` (or alternatively `%5$d`).
+    - is it a string (so you have a pointer to it in the 5th position)? Then send `%08x.%08x.%08x.%08x.%s` (or alternatively `%5$s`).
+    - is it a pointer to an address where you want to write? Then send `%08x.%08x.%08x.%08x.%n` (or alternatively `%5$n`). It will write 36 in that address (the alternative solution writes `0`).
+3. Is the value in the stack? __NO__, but suppose that `41414141` appears in the 10th position after the format string. In this case you just have to add the address to the stack. 
+    - Suppose the address you want to read is `0x08042010`. Send `\x10\x20\x04\x08.%10$s` to read the content of this address.
+    - Suppose the address you want to write is `0x08042010`. Send `\x10\x20\x04\x08.%10$n` to write `5` into this address.
+4. How do you write arbitrary values? Use `%Nx` to adjust the number of characters that are printed. In this case `N`.
+    - Be careful that the number of printed characters does not reset after a `%n`.
+    - The way to write `8` and then `4` is to print `252` extra characters as `(8+252) % 256 = 4`.
+    - Also, you might want to use `%hhn` to write a single byte and not damaging the _registers to the left_.
