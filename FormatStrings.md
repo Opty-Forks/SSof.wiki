@@ -115,6 +115,16 @@ This challenge is running at `nc mustard.stt.rnl.tecnico.ulisboa.pt 10056`.
 Let's see if you can now call functions. Can you call function `win`?
 
 - Notice that function `exit` is being called...
+- You might need to use `objdump -R bin` to know the address of `exit@GOT`.
+
+Alternatively 
+
+```python
+from pwn import *
+elf = ELF(PROG_NAME)
+win_address = elf.symbols['win']
+exit_address = elf.got['exit']
+```
 
 This challenge is running at `nc mustard.stt.rnl.tecnico.ulisboa.pt 10057`.
 
