@@ -6,9 +6,9 @@
   - [gdb Basics](GDB)
 - [Lab 1 - Buffer Overflows](BufferOverflows)
 - [Lab 2 - Format Strings](FormatStrings)
+- [Lab 3 - Cross Site Scripting (XSS)](XSS)
+- [Lab 3 - Cross Site Request Forgery (CSRF)](CSRF)
 - Still to be updated to current year
-  - [Lab 3 - Cross Site Scripting (XSS)](XSS) (2018/19)
-  - [Lab 3 - Cross Site Request Forgery (CSRF)](CSRF) (2018/19)
   - [Lab 4 - SQL Injection](SQLi) (2018/19)
   - [Lab 5 - Race Conditions](RaceConditions) (2018/19)
   - [Lab Extra - Reverse Enginneering](Reverse) (2018/19)

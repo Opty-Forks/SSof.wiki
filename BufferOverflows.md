@@ -146,15 +146,7 @@ Do not forget to __enable__ ALSR to run this challenge locally (and disable it a
 
 File `02_aslr2_leak.c` was compiled with no-canaries but does not allow execution in the stack (XP enabled). It is running at `nc mustard.stt.rnl.tecnico.ulisboa.pt 10152`.
 
-### 11-Welcome to your first ret2libc (Extra class. This one is even tougher!)
-
-Enough. Now you can no longer execute code in the stack. Can you still call `/bin/sh`?
-
-_Do not forget to disable ALSR again._
-
-File `01_retlibc.c` was compiled with no-canaries and `-no-pie` but does not allow execution in the stack (XP enabled). It is running at `nc mustard.stt.rnl.tecnico.ulisboa.pt 10101`.
-
-_Tip:_ You can use `pwntools` instruction `elf.symbols['fn']`  to get the address of function `fn` in binary `bin` and `next(elf.search(string))` for the address of the occurrence of `string` in the binary.
+_Tip:_ You can use `pwntools` instruction `elf.symbols['fn']` to get the address of function `fn` in binary `bin` and `next(elf.search(string))` for the address of the occurrence of `string` in the binary.
 
     from pwn import *
 
@@ -165,7 +157,15 @@ _Tip:_ You can use `pwntools` instruction `elf.symbols['fn']`  to get the addres
     addr_fn = elf.symbols['fn']
     addr_string = next(elf.search(string))
 
-_Tip2:_ It might be worth reading [this](https://www.shellblade.net/docs/ret2libc.pdf), in particular how the stack frame has to be constructed (middle page 7-top page 11).
+### 11-Welcome to your first ret2libc (Extra class. This one is even tougher!)
+
+Enough. Now you can no longer execute code in the stack. Can you still call `/bin/sh`?
+
+_Do not forget to disable ALSR again._
+
+File `01_retlibc.c` was compiled with no-canaries and `-no-pie` but does not allow execution in the stack (XP enabled). It is running at `nc mustard.stt.rnl.tecnico.ulisboa.pt 10101`.
+
+_Tip:_ It might be worth reading [this](https://www.shellblade.net/docs/ret2libc.pdf), in particular how the stack frame has to be constructed (middle page 7-top page 11).
 
 ### 12-ROP (Extra class. This one is 31337!)
 
