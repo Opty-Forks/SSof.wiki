@@ -39,7 +39,7 @@ Ok, you were able to find a place where you can inject code but can you make it 
 
 At this point you know how to display your own cookies in your screen but can you send them to a website that you control?
 
-- You may use your Técnico's credentials to SSH to `nexus.rnl.tecnico.ulisboa.pt` (e.g. `ssh ist1337@nexus.rnl.tecnico.ulisboa.pt`) and run `nc -vv -l -p PORT` to listen for a request on `PORT` (where PORT should be between 30000 and 40000) and use `ip a` to get the `IP` address of the machine. `IP` should in principle be `193.136.164.129`.
+- You may use your Técnico's credentials to SSH to `nexus.rnl.tecnico.ulisboa.pt` (e.g. `ssh <your_ust_user>@nexus.rnl.tecnico.ulisboa.pt`) and run `nc -vv -l -p PORT` to listen for a request on `PORT` (where PORT should be between 30000 and 40000) and use `ip a` to get the `IP` address of the machine. `IP` should in principle be `193.136.164.129`.
   - _Notice that `nc -l` is only able to establish a single connection. Once you close it, you have to re-run `nc -vv -l -p PORT` to listen again._
 - You can then test if it is indeed listening by going to the browser and running `http://IP:PORT` and see if you get anything in `nexus`.
 - Setting this up, were wou able to get your cookies in `nexus`? _In some cases you might need to encode `+` as `%2B`_.
