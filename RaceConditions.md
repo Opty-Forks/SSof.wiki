@@ -139,7 +139,7 @@ ssh username@mustard.stt.rnl.tecnico.ulisboa.pt -p 12201
 - Create a directory with a _weird name_ inside `/tmp` so that only you would know and write whatever you need inside it: `/tmp/<your_weird_name>/`
 
 - Remember
-    1. this machine is shared with everyone else. Be courteous to others and do not run infinite processes that consume all the resources. Also do not forget to kill yours as soon as you find the flag.
+    1. this machine is shared with everyone else. Be courteous to others and do not exhaust all the resources of the machine. Also do not forget to kill yours as soon as you find the flag.
         - `ps aux` returns your processes.
         - `kill PID` kills the process with process id `PID`.
     2. always keep a copy of your files in your machine. `/tmp` folder will be cleaned often and without advance notice so do not expect your folder to be there for a long period.
