@@ -9,6 +9,6 @@
 - [Lab 3 - Cross Site Scripting (XSS)](XSS)
 - [Lab 3 - Cross Site Request Forgery (CSRF)](CSRF)
 - [Lab 4 - SQL Injection](SQLi)
+- [Lab 5 - Race Conditions](RaceConditions)
 - Still to be updated to current year
-  - [Lab 5 - Race Conditions](RaceConditions) (2018/19)
   - [Lab Extra - Reverse Enginneering](Reverse) (2018/19)

@@ -2,7 +2,7 @@
 
 The goal for this lab is to learn the basics of Race Conditions attacks.
 
-# What are Race Conditions
+## What are Race Conditions
 
 Race Conditions are vulnerabilities that may exist in any application that assumes some sort of _atomicity_ in its actions.
 
@@ -12,13 +12,11 @@ The vulnerability is almost always due to a problem of concurrency/lack of prope
 
 The attacker races to _break the assumption_ of atomicity during the window of vulnerability.
 
-
 Remember, __you must be in the IST VPN__ in order to be able to play these challenges.
-
 
 ## Real and Effective user-ids
 
-Before we start with our challenges, you must understand the difference between _real user-id_ and _effective user-id_. For that, we have two examples. 
+Before we start with our challenges, you must understand the difference between _real user-id_ and _effective user-id_. For that, we have two examples.
 
 ### Example 1
 
@@ -47,16 +45,17 @@ int main (void) {
     return 0;
 }
 ```
+
 Compile it and run as a regular user
 
-```
+```bash
 gcc testuid.c -o testuid
 ./testuid
 ```
 
-Change now the setuid bit of your program so that it runs as `root` 
+Change now the setuid bit of your program so that it runs as `root`.
 
-```
+```bash
 sudo chown root testuid
 sudo chmod u+s testuid
 ./testuid
@@ -101,7 +100,7 @@ int main(int argc, char* argv[]){
 
 Create a text file that you own and compile and run the program as a regular user
 
-```
+```bash
 echo "this is a test message" > filetest.txt
 gcc access.c -o access
 ./access filetest.txt
@@ -111,7 +110,7 @@ gcc access.c -o access
 
 Change now the setuid bit of your program so that it runs as `root` and run it again with the same files
 
-```
+```bash
 sudo chown root access
 sudo chmod u+s access
 ./access filetest.txt
@@ -123,11 +122,13 @@ Can you see the differences? Do you notice any differences and in particular wha
 
 ## Problem 1. A traditional Race
 
-This problem is running at mustard.stt.rnl.tecnico.ulisboa.pt:12201. 
+This problem is running at `mustard.stt.rnl.tecnico.ulisboa.pt:12201`.
 
 - First, you should connect to the machine via ssh.
 
-        ssh username@mustard.stt.rnl.tecnico.ulisboa.pt -p 12201
+```bash
+ssh username@mustard.stt.rnl.tecnico.ulisboa.pt -p 12201
+```
 
     __username:passwd__ were sent to the e-mail you have registered in Fenix.
 
@@ -138,19 +139,19 @@ This problem is running at mustard.stt.rnl.tecnico.ulisboa.pt:12201.
 - Create a directory with a _weird name_ inside `/tmp` so that only you would know and write whatever you need inside it: `/tmp/<your_weird_name>/`
 
 - Remember
-    1. this machine is shared with everyone else. Be courteous to others and do not run infinite processes that consume all the resources. Also do not forget to kill yours as soon as you find the flag. 
-        * `ps aux` returns your processes.
-        * `kill PID` kills the process with process id `PID`.
+    1. this machine is shared with everyone else. Be courteous to others and do not run infinite processes that consume all the resources. Also do not forget to kill yours as soon as you find the flag.
+        - `ps aux` returns your processes.
+        - `kill PID` kills the process with process id `PID`.
     2. always keep a copy of your files in your machine. `/tmp` folder will be cleaned often and without advance notice so do not expect your folder to be there for a long period.
     3. we may reboot this machine without notice. Read 2.
 
-
 ## Problem 2. Race conditions exist everywhere
 
-This is an example where _race conditions_ are not just changing symbolic links from one place to another. 
+This is an example where _race conditions_ are not just changing symbolic links from one place to another.
 
 Look at the source of this challenge and see what is wrong.
-Clearly the _atomicity_ (intended) property of this challenge is broken. Exploit it.
+
+Clearly the (intended) _atomicity_ property of this challenge is broken. Exploit it.
 
 ## Problem 3. Pickles in a seri(al)ous race
 
