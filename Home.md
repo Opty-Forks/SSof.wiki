@@ -36,7 +36,7 @@ sudo apt install gdb=8.1-0ubuntu3
 echo "gdb hold" | sudo dpkg --set-selections
 ```
 
-More details about installing instructions, login details, list of installed software, and troubleshooting can be found [here](VM.md).
+More details about installing instructions, login details, list of installed software, and troubleshooting can be found [here](VM).
 
 # 3. Scoreboard
 
