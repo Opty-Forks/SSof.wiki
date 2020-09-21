@@ -22,7 +22,8 @@ __Never run potential malicious content in your machine. You must install a VM a
 
 You must have a VM with the appropriate tools installed. You can pick your preferred distribution, or use the one we provide you [here](https://storage.ssof.rnl.tecnico.ulisboa.pt/).
 
-    ubuntu_ssof.ova SHA1SUM: 391a9de81f4c8a4f729a8380a9edddc340b8a8eb
+    MD5SUM  (ubuntu_ssof.ova): 391a9de81f4c8a4f729a8380a9edddc340b8a8eb
+    SHA1SUM (ubuntu_ssof.ova): 22235ac30642b527e91519c6a9f1d0c02ab2e46dddc0e1afce0d65b9a055f766
 
 It is a Ubuntu 18.04.1 VM and we hope you have in there everything you need for this course. It was created for the school year 2018/19 so the first thing to do after importing it is
 
