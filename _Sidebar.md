@@ -5,7 +5,7 @@
   - [Using Burp Suite as a Web Proxy](Burp) (2019/20)
   - [gdb Basics](GDB) (2019/20)
 - Labs
-  - [Lab - Intorduction](Introduction)
+  - [Lab - Introduction](Introduction)
 - Still to be updated to current year
   - [Lab - Buffer Overflows](BufferOverflows) (2019/20)
   - [Lab - Format Strings](FormatStrings) (2019/20)
