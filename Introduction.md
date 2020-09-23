@@ -28,6 +28,7 @@ Exercise `Python requests` is the same game as before but now over http. Instead
 You can see [here](https://github.com/pedromigueladao/SSof/blob/master/requests_template.py) a snippet on how to use module `requests`.
 
 Notice that
+
 - a) the start of the game is endpoint `hello`.
 - b) the state is preserved using cookies so do not forget to send in a request the cookie that was received in the previous response.
 
@@ -35,7 +36,7 @@ __Hints:__
 
 - Are you being redirected to `/hello` when you request `/more`? See b) above.
 
-## 4. Learn how to play with cookies.
+## 4. Learn how to play with cookies
 
 Exercise `Python requests Again` is equal to the previous one but we only give you a chance to reach `target`. Can you do it?
 
