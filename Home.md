@@ -29,14 +29,6 @@ It is a Ubuntu 18.04.1 VM and we hope you have in there everything you need for 
 
     sudo apt update; sudo apt upgrade
 
-__UPDATE:__ After upgrade the `gdb` might stop working. If this happens, the workaround is to revert `gdb` to an earlier version. Details [here](https://bugs.launchpad.net/ubuntu/+source/gdb/+bug/1845494).
-
-```bash
-sudo apt purge gdb
-sudo apt install gdb=8.1-0ubuntu3
-echo "gdb hold" | sudo dpkg --set-selections
-```
-
 More details about installing instructions, login details, list of installed software, and troubleshooting can be found [here](VM).
 
 # 3. Scoreboard
