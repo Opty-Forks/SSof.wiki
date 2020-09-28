@@ -1,16 +1,16 @@
 - [Home](https://github.com/pedromigueladao/SSof/wiki)
 - [SSof Scoreboard](https://scoreboard.ssof.rnl.tecnico.ulisboa.pt/)
-- [Virtual Machine Details](VM) (2019/20)
+- [Virtual Machine Details](VM)
 - Basic usage of tools
   - [Using Burp Suite as a Web Proxy](Burp) (2019/20)
   - [gdb Basics](GDB) (2019/20)
 - Labs
   - [Lab - Introduction](Introduction)
+  - [Lab - Cross Site Scripting (XSS)](XSS)
+  - [Lab - Cross Site Request Forgery (CSRF)](CSRF)
 - Still to be updated to current year
   - [Lab - Buffer Overflows](BufferOverflows) (2019/20)
   - [Lab - Format Strings](FormatStrings) (2019/20)
-  - [Lab - Cross Site Scripting (XSS)](XSS) (2019/20)
-  - [Lab - Cross Site Request Forgery (CSRF)](CSRF) (2019/20)
   - [Lab - SQL Injection](SQLi) (2019/20)
   - [Lab - Race Conditions](RaceConditions) (2019/20)
   - [Lab Extra - Reverse Enginneering](Reverse) (2018/19)

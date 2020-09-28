@@ -42,7 +42,7 @@ At this point you know how to display your own cookies in your screen but can yo
 - You may use your Técnico's credentials to SSH to `nexus.rnl.tecnico.ulisboa.pt` (e.g. `ssh <your_ist_user>@nexus.rnl.tecnico.ulisboa.pt`) and run `nc -vv -l -p PORT` to listen for a request on `PORT` (where PORT should be between 30000 and 40000) and use `ip a` to get the `IP` address of the machine. `IP` should in principle be `193.136.164.129`.
   - _Notice that `nc -l` is only able to establish a single connection. Once you close it, you have to re-run `nc -vv -l -p PORT` to listen again._
 - You can then test if it is indeed listening by going to the browser and running `http://IP:PORT` and see if you get anything in `nexus`.
-- Setting this up, were wou able to get your cookies in `nexus`? _In some cases you might need to encode `+` as `%2B`_.
+- Setting this up, were you able to get your cookies in `nexus`? _In some cases you might need to encode `+` as `%2B`_.
   - Have a look at `window.location`. It might be useful.
 
 __Alternatives:__
@@ -66,7 +66,7 @@ The goal here is to _lure_ the admin to perform a request to the site where you 
 
 ### Lessons Learned
 
-Although we have used this technique against ourselves, you can easily see that it is possible to _lure_ someone into clicking in a link that will run code in his own browser (as you did in Task 1.4).
+Although we have used this technique against ourselves, you can easily see that it is possible to _lure_ someone else into clicking in a link that will run code in his own browser (as you did in Task 1.4).
 
 ## Problem 2
 
@@ -76,7 +76,7 @@ This problem is running at `http://mustard.stt.rnl.tecnico.ulisboa.pt:12004`
 
 Now there seems like the developers created a very simple WAF that is blocking some words like `script` and `img`, and the traditional bypasses `sCript`, `SCriPT`, etc.
 
-- What happens when you try your old scripts?
+- What happens when you try your old scripts? Are you blocked?
 - Find another way to get the `admin`'s cookie.
 - Get another flag (XSS3-Give me more than a simple WAF) and submit it in our [scoreboard](https://scoreboard.ssof.rnl.tecnico.ulisboa.pt/).
 
@@ -97,15 +97,15 @@ Try your old attacks in this new version. View the page-source after running you
 
 ### Task 3.2. Explore the new feature. Review blogposts
 
-Now our application allows you to submit new blogposts but, in order to perform a triage of malicious content, we have to review it first before putting it online. But no worries, we do it really fast. Five seconds max!
+Now our application allows you to submit new blogposts but, in order to perform a triage of malicious content, we have to review it first before putting it online. But no worries, we are you using the most recent AI+blockchain technology and we do it really fast. Five seconds max!
 
 In fact, to avoid chaos, your blogposts will be reviewed but will never be shown in the main page nor in search. After solving the challenge, you will agree with us :-)
 
 - Explore the new feature. Can you find any bugs in it?
-- Don't just try a default payload. `view-source` to see what is actually happening in the html.
+- Don't just try a default payload. Use `view-source` to see what is actually happening in the html.
 - __Bear in mind that the `admin` WILL ONLY REVIEW YOUR POST once you click `Update post and send it for admin review`__.
 - Do you know what the `XMLHttpRequest` JavaScript object does?
-- `nc` can only handle a connection at a time. You better use [postbin](http://postb.in/) this time.
+- Recall that `nc` can only handle a connection at a time. You better use [postbin](http://postb.in/) this time.
 - Get another flag (XSS4-Go on and censor my posts) and submit it in our [scoreboard](https://scoreboard.ssof.rnl.tecnico.ulisboa.pt/).
 
 ### Task 3.3: Calling scripts hosted remotely
@@ -124,4 +124,4 @@ This problem is running at `http://mustard.stt.rnl.tecnico.ulisboa.pt:12007`
 
 ## Conclusion
 
-In this lab you learned that it is possible to execute malicious code in a victim's browser and in particular to steal the victim's credentials by performing XSS attacks. We did not illustrate what you could do with these credentials but, as it is expected, you can do mostly everything that that user could do. If these credentials were the session credentials of the user then you could perform the same actions as the user.
+In this lab you learned that it is possible to execute malicious code in a victim's browser and in particular to steal the victim's credentials by performing XSS attacks. We did not illustrate what you could do with these credentials but, as it is expected, you can do mostly everything that a user could do with such cookies. If these credentials were the session credentials of the user then you could perform the same actions as the user.

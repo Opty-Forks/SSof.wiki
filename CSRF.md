@@ -6,13 +6,13 @@ The goal for this lab is to learn the basics of CSRF attacks.
 
 Cross-site request forgery (CSRF) is a vulnerability that may exist in web applications and that allow a malicious user to perform actions in a site where the victim has an active session.
 
-These attacks involves 3 parts:
+These attacks involve 3 parts:
 
 * A _vulnerable_ trusted site (`T`)
 * A victim (`V`) that has an active session in `T` (for the sake of simplicity let's say that the victim is logged in in `T`)
 * A malicious site (`M`) controlled by the attacker that contains malicious code.
 
-The attack is simple. Suppose that the trusted site `T` is vulnerable to CSRF attacks, and that `V` is logged in in `T`. Then if the victim visits the malicious website `M`, the attacker will inject malicious code in `V`'s web browser that will perform an action in `T` (on behalf of `V`). As in the case of `XSS` this code is usually written in the form of a small JavaScript program.
+The attack is simple. Suppose that the trusted site `T` is vulnerable to CSRF attacks, and that `V` is logged in in `T`. Then if the victim visits a malicious website `M` containing malicious code, this malicious code will run in `V`'s web browser and will perform an action in `T` (on behalf of `V`). As in the case of `XSS` this code is usually written in the form of a small JavaScript program.
 
 Although simple, this vulnerability is very powerful as an attacker may perform actions in a legitimate site using the credentials of the victim.
 
@@ -22,7 +22,7 @@ Remember, __you must be in the IST VPN__ in order to be able to play these chall
 
 ## Problem 1
 
-This problem is running at http://mustard.stt.rnl.tecnico.ulisboa.pt:12006
+This problem is running at `http://mustard.stt.rnl.tecnico.ulisboa.pt:12006`
 
 ### Task 1.1. Understand CSRF and perform a simple Proof of Concept (POC)
 
@@ -34,7 +34,7 @@ Start by teaming up in groups of two for this task (one will play the `victim (V
     1. `V` logs into our trusted (but insecure) blog website.
     2. `A` creates a malicious website `M` that will exploit this vulnerability.
     3. `A` should now _lure_ `V` into going to `M`.
-      + This will perform an action in `V`'s account without him noticing.
+        * This will perform an action in `V`'s account without him noticing.
     4. Did something changed in `V`s account?
     5. There is no flag for this task.
 
@@ -50,4 +50,4 @@ Start by teaming up in groups of two for this task (one will play the `victim (V
 
 ## Conclusion
 
-In this lab you learned that it is possible to execute malicious code in a web site where a victim is logged in, if that website is vulnerable to CSRF attacks. You also learned that it is possible to prevent these attacks with the addition of tokens other than cookies.
+In this lab you learned that it is possible to execute unintended actions in a web site where a victim is logged in, if that website is vulnerable to CSRF attacks. You also learned that it is possible to prevent these attacks with the addition of tokens other than cookies.
