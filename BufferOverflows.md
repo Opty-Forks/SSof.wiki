@@ -111,7 +111,7 @@ To run this challenge locally you need to create the folders that are used in li
 
     sudo mkdir /home/ctf
     sudo mkdir /home/ctf/data
-    sudo chown -r <your_user>:<your_user> /home/ctf
+    sudo chown -R <your_user>:<your_user> /home/ctf
 
 ---
 
