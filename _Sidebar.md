@@ -9,8 +9,8 @@
   - [Lab Week 2 - Cross Site Scripting (XSS)](XSS)
   - [Lab Week 2 - Cross Site Request Forgery (CSRF)](CSRF)
   - [Lab Week 3 - SQL Injection](SQLi)
+  - [Lab - Buffer Overflows](BufferOverflows)
 - Still to be updated to current year
-  - [Lab - Buffer Overflows](BufferOverflows) (2019/20)
   - [Lab - Format Strings](FormatStrings) (2019/20)
   - [Lab - Race Conditions](RaceConditions) (2019/20)
   - [Lab Extra - Reverse Enginneering](Reverse) (2018/19)

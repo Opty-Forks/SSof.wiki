@@ -3,7 +3,7 @@
 For this lab we propose a series of simple exercises `00_simple.c` to `06_game_of_chance.c` that were adapted from the [Exploit Exercises Project](https://exploit-exercises.com/) namely the [Protostar Project](https://exploit-exercises.com/protostar/) and from the book ___Hacking, The Art of Exploitation___ by Jon Erickson.
 
 The goal of this session is to analyse and exploit buffer-overflow vulnerabilities.
-Buffer-overflow vulnerabilities occur when someone is allowed to write and/or to execute code in areas that one should not, and usually derives from the usage of unsafe function like `gets`.
+Buffer-overflow vulnerabilities occur when someone is allowed to write and/or to execute code in areas that one should not, and usually derives from the usage of unsafe functions like `gets`.
 
 Modern OS's and compilers already incorporate some security features that prevent these attacks such as _Canaries_, _Executable space protection (XP)/Data Execution Prevention (DEP)_, _Address Space Layout Randomisation (ASLR)_, and _Position Indepent Executable (PIE)_.
 
@@ -12,7 +12,7 @@ Modern OS's and compilers already incorporate some security features that preven
 3. _Address Space Layout Randomisation (ASLR)_ is a security feature used to help prevent shell-code from being successful. It does this by randomly offsetting the location of modules and certain in-memory structures; and
 4. _PIE_ is a compilation option that makes the binary position independent. This means that in the presence of _ASLR_  the kernel loads the binary and dependencies into a random location of virtual memory each time the program runs.
 
-Combining these techniques makes it very difficult to exploit vulnerabilities in applications using shell-code or return-oriented programming (ROP) techniques. In order for our attacks to succeed we'll thus need to disable them. For that we compiled our programs using the following flags (we use here `vuln.c` as the program to be compiled, and `vuln` as the generated binary).
+Combining these protection techniques makes it very difficult to exploit vulnerabilities in applications using shell-code or return-oriented programming (ROP) techniques. In order for our attacks to succeed we'll thus need to disable them. For that we compiled our programs using the following flags (we use here `vuln.c` as the program to be compiled, and `vuln` as the generated binary).
 
 __Disable canaries:__ `gcc vuln.c -o vuln -fno-stack-protector`
 
@@ -22,24 +22,31 @@ __Enable XP:__ `gcc vuln.c -o vuln -z noexecstack`
 
 __Disable PIE:__ `gcc vuln.c -o vuln -no-pie`
 
-To disable/enable ASLR we do it for the whole system:
+ASLR is a security of the feature of the OS. To disable/enable ASLR we do it for the whole system:
 
 __Disable ASLR:__ `echo 0 | sudo tee /proc/sys/kernel/randomize_va_space`
 
 __Enable ASLR:__ `echo 2 | sudo tee /proc/sys/kernel/randomize_va_space`
 
-Interact with the server: [netcat_template.py](https://raw.githubusercontent.com/pedromigueladao/SSof/master/netcat_template.py)
+To interact with the server use the following snippet: [netcat_template.py](https://raw.githubusercontent.com/pedromigueladao/SSof/master/netcat_template.py)
 
 ## Setup
 
 Start by disabling ASLR in your VM as we need it for all our exercises.
 
-__If you are working on a VM other than the one we provided you, make sure you have 32-bit libraries installed__
+__If you are working on a VM other than the one we provided you, make sure you also have the 32-bit libraries installed__
 
     sudo dpkg --add-architecture i386 &&
     sudo apt-get update &&
     sudo dpkg --configure -a &&
     sudo apt-get install libseccomp-dev:i386 seccomp:i386 libc6-dev-i386
+
+Also, install some graphical plugin gor GDB. `PEDA` and `pwndbg` are 2 good ones.
+
+- [PEDA - Python Exploit Development Assistance for GDB](https://github.com/longld/peda)
+- [pwndbg](https://github.com/pwndbg/pwndbg)
+
+Finally you may want to recall some GDB Basics [here](GDB).
 
 ---
 
@@ -49,9 +56,9 @@ __If you are working on a VM other than the one we provided you, make sure you h
 
 Let us start with program `00_simple.c`. The goal of this attack is to print the message `YOU WIN!!!` in the screen. How can we do it?
 
-* Recall how variables are stored in the stack; can variable `buffer` interfere with variable `control`?
-* You might want to use GDB to see where `buffer` and `control` are stored in memory.
-* Do not know how to use GDB? A quick GDB-101 with a list of basic GDB commands can be found in the sidebar.
+- Recall how variables are stored in the stack; can variable `buffer` interfere with variable `control`?
+- You might want to use GDB to see where `buffer` and `control` are stored in memory and how many bytes they are apart.
+- Do not know how to use GDB? A quick GDB-101 with a list of basic GDB commands can be found [here](GDB).
 
 This file was compiled with no canaries and `-no-pie` and is running at `nc mustard.stt.rnl.tecnico.ulisboa.pt 9990`.
 
@@ -59,8 +66,8 @@ This file was compiled with no canaries and `-no-pie` and is running at `nc must
 
 Now that you know how to overflow a buffer, can you do it with an exact value?. `01_match.c` file was compiled with no-canaries and `-no-pie`. The goal of this attack is to print the `Congratulations` message in the screen. Can you do it?
 
-* Recall that `0x61626364` is the string `abcd`;
-* Are you getting `0xWWXXYYZZ` instead of `0xZZYYXXWW`? Have you heard of `little-endian` and `big-endian`?
+- Recall that `0x61626364` is the string `abcd`;
+- Are you getting `0xWWXXYYZZ` instead of `0xZZYYXXWW`? Have you heard of `little-endian` and `big-endian`?
 
 This challenge is running at `nc mustard.stt.rnl.tecnico.ulisboa.pt 9991`.
 
@@ -69,9 +76,9 @@ This challenge is running at `nc mustard.stt.rnl.tecnico.ulisboa.pt 9991`.
 Ok, you already know how to overflow a buffer in a controlled way and change variables to an exact value. But can you call a function that is not called anywhere in our code?  
 File `02_functions.c` was compiled with no-canaries and `-no-pie`. The goal of this attack is to call function `win` and print the `Congratulations` message on the screen. Can you do it?
 
-* Recall that the name of a function in C is the address where this function is written in the memory;
-* Can `fp` be `win`?
-* To perform this attack you may need to input chars that are non-printable. In the end of this document you have some suggestions on how to do it.
+- Recall that the name of a function in C is the address where this function is written in the memory;
+- Can `fp` be `win`?
+- To perform this attack you may need to input chars that are non-printable. In the end of this document you have some suggestions on how to do it.
 
 This challenge is running at `nc mustard.stt.rnl.tecnico.ulisboa.pt 9992`.
 
@@ -82,8 +89,8 @@ But can you call a function _even if NO function is called_ anywhere in our code
 
 File `03_return.c` was compiled with no-canaries and `-no-pie`.  The goal of this attack is to call function `win` and print the `Congratulations` message in the screen. Can you do it?
 
-* Recall that the name of a function in C is the address where this function is written in the memory;
-* Is it true that no function is called in our program? How can you call `win`? Recall how the stack is organised and what are the values stored in the stack.
+- Recall that the name of a function in C is the address where this function is written in the memory;
+- Is it true that no function is called in our program? How can you call `win`? Recall how the stack is organised and what are the values stored in the stack.
 
 This challenge is running at `nc mustard.stt.rnl.tecnico.ulisboa.pt 9993`.
 
@@ -100,7 +107,7 @@ We have now a more serious game. Can you make a profit out of the house? Can you
 
 File `06_game_of_chance.c` was compiled with no-canaries and `-no-pie`, and is running at `nc mustard.stt.rnl.tecnico.ulisboa.pt 9996`.
 
-__UPDATE:__ To run this challenge locally you need to create the folders that are used in line 165 to store user data. For that run
+To run this challenge locally you need to create the folders that are used in line 165 to store user data. For that run
 
     sudo mkdir /home/ctf
     sudo mkdir /home/ctf/data
@@ -169,7 +176,7 @@ _Tip:_ It might be worth reading [this](https://www.shellblade.net/docs/ret2libc
 
 ### 12-ROP (Extra class. This one is 31337!)
 
-Follow-up of _11-Welcome to your first ret2libc_. Calling `system` was just to simple. We removed it from our `bin`. Can you still do it without `system`?
+Follow-up of _11-Welcome to your first ret2libc_. Calling `system` was just to simple so we removed it from our `bin`. Can you still do it without `system`?
 
 _Do not forget to disable ALSR again._
 
@@ -181,7 +188,7 @@ File `05_rop_get_shell` was compiled with no-canaries and `-no-pie` but does not
 
 ## Extras - Strings with non-printable chars
 
-To perform these attacks you may need to input chars that are non-printable.  
+You may need to input chars that are non-printable to perform some of these attacks.
 If you do not want to script it, the easier way to do it is to write such input string to a file, and then use this file as input to the program. For this, do the following:
 
 `python -c 'print string1 + string2 + ... + stringn' > input-file.txt`
@@ -194,7 +201,7 @@ Example:
 
 `./file < input-exerciseX.txt`
 
-You can also use `echo`
+You can also use `echo -e`
 
 `echo -e "\x48\x31\xc0\x48\x90\x7f\x00\x00" > input-exerciseY.txt`
 
@@ -202,10 +209,13 @@ You can also use `echo`
 
 ## Extras - Some `pwntools` commands
 
-* `from pwn import` --- load `pwntools` library.
+- `from pwn import *` --- load `pwntools` library.
 
-* `p32(address)` --- writes address `0xAABBCCDD` as a string in little-endian `DDCCBBAA`.
+- `p32(address)` --- writes address `0xAABBCCDD` as a string in little-endian `DDCCBBAA`.
 
-* `elf = ELF('./bin')` --- reads ELF binary `bin`
+- `elf = ELF('./bin')` --- reads ELF binary `bin`
 
-* `elf.symbols['fn']` --- returns the address of function `fn` in the binary (previously read to var `elf`)
+- `elf.symbols['fn']` --- returns the address of function `fn` in the binary (previously read to var `elf`)
+
+- `next(elf.search(string))` --- returns the address of the occurrence of `string` in the binary.
+ 
