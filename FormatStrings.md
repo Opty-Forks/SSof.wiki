@@ -69,7 +69,14 @@ This challenge is running at `nc mustard.stt.rnl.tecnico.ulisboa.pt 10092`.
 - The first thing to do again is to inspect the stack by sending an arbitrary number of `%x`.
 - Do you see `41414141`? What does it mean? `41414141` is the `AAAA` that we have introduced at the beginning of our string. This means that the 7th register on the stack is the beginning of `buffer` and is controlled by us.
 - How can you write into `target`?
-  - Do you know its address?
+  - Do you know its address? Remember that `target` is a global variable and you have the binary that is running on the server.
+
+    ```python
+    from pwn import *
+    elf = ELF(PROG_NAME)
+    target_address = elf.symbols['target']
+    ```
+
   - What happens if instead of `AAAA` you write the address of `target` at the beginning of our string?
   - And if your 7th `%` is a `%n` instead of `%08x`?
 
