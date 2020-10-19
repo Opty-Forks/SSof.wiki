@@ -134,7 +134,7 @@ This challenge is running at `nc mustard.stt.rnl.tecnico.ulisboa.pt 10097`.
 
 I will not call `win` for you anymore. Can you do it by yourself?
 
-This challenge is running at `nc mustard.stt.rnl.tecnico.ulisboa.pt 10068`.
+This challenge is running at `nc mustard.stt.rnl.tecnico.ulisboa.pt 10098`.
 
 ## Summary
 
