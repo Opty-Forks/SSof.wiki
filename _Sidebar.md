@@ -3,14 +3,14 @@
 - [Virtual Machine Details](VM)
 - Basic usage of tools
   - [Using Burp Suite as a Web Proxy](Burp) (2019/20)
-  - [gdb Basics](GDB) (2019/20)
+  - [gdb Basics](GDB)
 - Labs
   - [Lab Week 1 - Introduction](Introduction)
   - [Lab Week 2 - Cross Site Scripting (XSS)](XSS)
   - [Lab Week 2 - Cross Site Request Forgery (CSRF)](CSRF)
   - [Lab Week 3 - SQL Injection](SQLi)
   - [Lab Week 4 - Buffer Overflows](BufferOverflows)
+  - [Lab Week 5 - Format Strings](FormatStrings)
 - Still to be updated to current year
-  - [Lab - Format Strings](FormatStrings) (2019/20)
   - [Lab - Race Conditions](RaceConditions) (2019/20)
   - [Lab Extra - Reverse Enginneering](Reverse) (2018/19)

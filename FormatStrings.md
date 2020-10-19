@@ -27,7 +27,7 @@ Let us start with exercise `00_local_read.c`. The goal of this exercise is to re
 1. Recall how you can read the entire stack with `printf` (in the presence of a format string vulnerability).
 2. Where is `secret_value` located?
 
-This challenge is running at `nc mustard.stt.rnl.tecnico.ulisboa.pt 10050`.
+This challenge is running at `nc mustard.stt.rnl.tecnico.ulisboa.pt 10090`.
 
 #### Tips
 
@@ -35,9 +35,10 @@ This challenge is running at `nc mustard.stt.rnl.tecnico.ulisboa.pt 10050`.
   - This will print the string `AAAA` followed by 20 other hex values (one for each `%x`) that correspond to the content of the 20 registers of the stack immediately after the format string of the `printf`.
     - We used `%08x` to print the values in hex and padded with `0`'s to the left to use 8 characters.
     - We used `.` to separate the printed registers.
-    - Both are just to make the result more readable.
+    - Both are just to make the output more readable.
 - Since you know that the string `secret_value` was loaded into the stack, it means that the address where `secret_value` is located is in the stack and so, using `%s` instead of `%x` allows one to read the value pointed by such address.
 - Be careful when using `%s` on an address that is `NULL`.
+  - What can go wrong?
 
 ### 1-Short Local Read
 
@@ -48,7 +49,7 @@ Now we have a much smaller buffer to write into. Can we still do it?
 - Recall that you can use positional arguments `%N$t` with `printf` (where `N` is a number and `t` is a format specifier). This allows printing the `N`-th register of the stack immediately after the format string without the need to print the previous `N-1`.
 - Where is `secret_value` located?
 
-This challenge is running at `nc mustard.stt.rnl.tecnico.ulisboa.pt 10051`.
+This challenge is running at `nc mustard.stt.rnl.tecnico.ulisboa.pt 10091`.
 
 ## Task 2 - Writing Values to Memory
 
@@ -59,7 +60,7 @@ Function `printf` also allows you to write on variables using the format string 
 - Can you change the value of `target` to a value other than `0`?
 - Notice that target is not in the stack.
 
-This challenge is running at `nc mustard.stt.rnl.tecnico.ulisboa.pt 10052`.
+This challenge is running at `nc mustard.stt.rnl.tecnico.ulisboa.pt 10092`.
 
 #### Tips
 
@@ -68,7 +69,7 @@ This challenge is running at `nc mustard.stt.rnl.tecnico.ulisboa.pt 10052`.
 - The first thing to do again is to inspect the stack by sending an arbitrary number of `%x`.
 - Do you see `41414141`? What does it mean? `41414141` is the `AAAA` that we have introduced at the beginning of our string. This means that the 7th register on the stack is the beginning of `buffer` and is controlled by us.
 - How can you write into `target`?
-  - Do you know its address?ß
+  - Do you know its address?
   - What happens if instead of `AAAA` you write the address of `target` at the beginning of our string?
   - And if your 7th `%` is a `%n` instead of `%08x`?
 
@@ -76,7 +77,7 @@ This challenge is running at `nc mustard.stt.rnl.tecnico.ulisboa.pt 10052`.
 
 And can you change the value of `target` to a specific value?
 
-This challenge is running at `nc mustard.stt.rnl.tecnico.ulisboa.pt 10053`.
+This challenge is running at `nc mustard.stt.rnl.tecnico.ulisboa.pt 10093`.
 
 #### Tips
 
@@ -86,17 +87,17 @@ This challenge is running at `nc mustard.stt.rnl.tecnico.ulisboa.pt 10053`.
 
 And can you write a specific value in `target`? One whose _most significant byte_ is not `0`?
 
-This challenge is running at `nc mustard.stt.rnl.tecnico.ulisboa.pt 10054`.
+This challenge is running at `nc mustard.stt.rnl.tecnico.ulisboa.pt 10094`.
 
 #### Tips
 
-- You can apply modifiers to format strings, eg `%hhn`, to write a single byte.
+- Do not forget that you can apply modifiers to format strings, eg `%hhn`, to write a single byte.
 
 ### 5-Write Big Numbers
 
 Well, but you cannot do it if you have to write a very big number. Or can you?
 
-This challenge is running at `nc mustard.stt.rnl.tecnico.ulisboa.pt 10055`.
+This challenge is running at `nc mustard.stt.rnl.tecnico.ulisboa.pt 10095`.
 
 #### Tips
 
@@ -106,7 +107,7 @@ This challenge is running at `nc mustard.stt.rnl.tecnico.ulisboa.pt 10055`.
 
 Enough! Now I tell you what to write. Can you do it?
 
-This challenge is running at `nc mustard.stt.rnl.tecnico.ulisboa.pt 10056`.
+This challenge is running at `nc mustard.stt.rnl.tecnico.ulisboa.pt 10096`.
 
 ## Task 3 - Call Functions
 
@@ -116,8 +117,9 @@ Let's see if you can now call functions. Can you call function `win`?
 
 - Notice that function `exit` is being called...
 - You might need to use `objdump -R bin` to know the address of `exit@GOT`.
+  - Have you haver heard of GOT?
 
-Alternatively 
+Alternatively
 
 ```python
 from pwn import *
@@ -126,7 +128,7 @@ win_address = elf.symbols['win']
 exit_address = elf.got['exit']
 ```
 
-This challenge is running at `nc mustard.stt.rnl.tecnico.ulisboa.pt 10057`.
+This challenge is running at `nc mustard.stt.rnl.tecnico.ulisboa.pt 10097`.
 
 ### 8-Call Function Again
 
@@ -142,10 +144,10 @@ The steps to perform a Format String Attack are thus the following:
 2. Is the value in the stack? __Yes__, and suppose that it is the 5th register below the format string.
     - is it an integer? Then send `%08x.%08x.%08x.%08x.%d` (or alternatively `%5$d`).
     - is it a string (so you have a pointer to it in the 5th position)? Then send `%08x.%08x.%08x.%08x.%s` (or alternatively `%5$s`).
-    - is it a pointer to an address where you want to write? Then send `%08x.%08x.%08x.%08x.%n` (or alternatively `%5$n`). It will write 36 in that address (the alternative solution writes `0`).
-3. Is the value in the stack? __NO__, but suppose that `41414141` appears in the 10th position after the format string. In this case you just have to add the address to the stack. 
-    - Suppose the address you want to read is `0x08042010`. Send `\x10\x20\x04\x08.%10$s` to read the content of this address.
-    - Suppose the address you want to write is `0x08042010`. Send `\x10\x20\x04\x08.%10$n` to write `5` into this address.
+    - is it a pointer to an address where you want to write? Then send `%08x.%08x.%08x.%08x.%n` (or alternatively `%5$n`). This will write 36 in that address (the alternative solution writes `0`).
+3. Is the value in the stack? __NO__, but suppose that `41414141` appears in the 10th position after the format string. In this case you just have to add the address to the stack.
+    - If the address you want to read is `0x08042010`, then send `\x10\x20\x04\x08.%10$s` to read the content of this address.
+    - If the address you want to write is `0x08042010`, then send `\x10\x20\x04\x08.%10$n` to write `5` into this address (one for each of the bytes, plus one for the dot `.`).
 4. How do you write arbitrary values? Use `%Nx` to adjust the number of characters that are printed. In this case `N`.
     - Be careful that the number of printed characters does not reset after a `%n`.
     - The way to write `8` and then `4` is to print `252` extra characters as `(8+252) % 256 = 4`.
