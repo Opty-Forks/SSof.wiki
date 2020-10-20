@@ -99,6 +99,7 @@ This challenge is running at `nc mustard.stt.rnl.tecnico.ulisboa.pt 10094`.
 #### Tips
 
 - Do not forget that you can apply modifiers to format strings, eg `%hhn`, to write a single byte.
+- Also remember that the most significant byte of memory address `0x08041010` is byte `0x08041013`.
 
 ### 5-Write Big Numbers
 
