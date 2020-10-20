@@ -159,4 +159,4 @@ The steps to perform a Format String Attack are thus the following:
 4. How do you write arbitrary values? Use `%Nx` to adjust the number of characters that are printed. In this case `N`.
     - Be careful that the number of printed characters does not reset after a `%n`.
     - The way to write `8` and then `4` is to print `252` extra characters as `(8+252) % 256 = 4`.
-    - Also, you might want to use `%hhn` to write a single byte and not damaging the _registers to the left_.
+    - Also, you might want to use `%hhn` to write a single byte and not damaging the _bytes to the left_.
