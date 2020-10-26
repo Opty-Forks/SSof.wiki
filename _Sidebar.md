@@ -11,6 +11,6 @@
   - [Lab Week 3 - SQL Injection](SQLi)
   - [Lab Week 4 - Buffer Overflows](BufferOverflows)
   - [Lab Week 5 - Format Strings](FormatStrings)
+  - [Lab Week 6 - Race Conditions](RaceConditions)
 - Still to be updated to current year
-  - [Lab - Race Conditions](RaceConditions) (2019/20)
   - [Lab Extra - Reverse Enginneering](Reverse) (2018/19)

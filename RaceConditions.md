@@ -8,7 +8,7 @@ Race Conditions are vulnerabilities that may exist in any application that assum
 
 For example whenever 2 entities access concurrently the same object there could be a _violation of the assumption of atomicity_ and during that period, also called the _window of vulnerability_ or _window of opportunity_ some undesired event may occur.
 
-The vulnerability is almost always due to a problem of concurrency/lack of proper synchronization between a target and malicious process(es); or between several processes/threads of the target.
+The vulnerability is almost always due to a problem of concurrency/lack of proper synchronization between a target and a malicious process(es); or between several processes/threads of the target.
 
 The attacker races to _break the assumption_ of atomicity during the window of vulnerability.
 
